@@ -1,0 +1,12 @@
+﻿{
+  "seeds": [
+    "On the Use of Calibration Data in Error-Aware Compilation Techniques for NISQ Devices",
+    "A Case for Variability-Aware Policies for NISQ-Era Quantum Computers",
+    "Suppressing Quantum Circuit Errors Due to System Variability",
+    "Long-Term Analysis of the Dependability of Cloud-based NISQ Quantum Computers",
+    "Ensemble of Diverse Mappings Improving Reliability of Quantum Computers by Orchestrating Dissimilar Mistakes",
+    "Learning to rank quantum circuits for hardware-optimized performance enhancement",
+    "The winner's curse in hardware VQE drift-differenced remeasurement of finite-shot selection bias",
+    "Qubit Health Analytics and Clustering for HPC-Integrated Quantum Processors"
+  ]
+}

@@ -1,0 +1,50 @@
+# Theory sketch: what is and is not identified
+
+Status: analytic draft, not a proved manuscript claim.
+
+Let a reported component metric be
+
+\[
+Y_{i,t}=\theta_{i,t}+\varepsilon_{i,t},
+\]
+
+where \(\theta_{i,t}\) is latent device performance and \(\varepsilon_{i,t}\) is benchmark error. A public history supplies one reported value at each irregular component-specific measurement time.
+
+## Non-identifiability construction
+
+For any observed finite sequence \(y_{i,t}\), both of the following reproduce it exactly:
+
+1. no drift: \(\theta_{i,t}=0\), \(\varepsilon_{i,t}=y_{i,t}\);
+2. no measurement error: \(\theta_{i,t}=y_{i,t}\), \(\varepsilon_{i,t}=0\).
+
+More generally, any decomposition \(a_{i,t}\) gives \(\theta_{i,t}=a_{i,t}\) and \(\varepsilon_{i,t}=y_{i,t}-a_{i,t}\). Thus public point histories alone do not identify drift and measurement error separately. A useful selection guarantee needs replicates, a benchmark-error model, a drift bound, or another structural restriction.
+
+## Bounded-uncertainty selection
+
+Suppose smaller loss is better and candidate \(j\)'s current latent loss lies in \([L_j,U_j]\). Candidate \(j\) is a robust unique winner if
+
+\[
+U_j < \min_{k\ne j} L_k.
+\]
+
+The non-dominated candidate set is
+
+\[
+\mathcal C=\{j: L_j\le \min_k U_k\}.
+\]
+
+If \(|\varepsilon_j|\le e_j\), the latent metric changes at rate at most \(d_j\), and its evidence age is \(a_j\), then the elementary interval
+
+\[
+[L_j,U_j]=[Y_j-e_j-d_j a_j,\;Y_j+e_j+d_j a_j]
+\]
+
+is valid under those assumptions. The contribution is not this interval rule by itself; it must come from the quantum-specific asynchronous composition, empirically defensible bounds, or a sharper result.
+
+## Next proof obligations
+
+- State the observation times and target decision time precisely.
+- Extend from a scalar component to a monotone layout score without hiding mixed ages in one timestamp.
+- Establish whether the composed interval is sharp under independent component bounds.
+- Distinguish a robust winner, a candidate set, and abstention.
+- Never estimate both \(e_j\) and \(d_j\) from the same unreplicated history without an identifying assumption.

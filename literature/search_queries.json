@@ -1,0 +1,19 @@
+﻿{
+  "queries": [
+    {"family": "quantum_drift", "query": "quantum processor calibration drift nonstationary benchmarking"},
+    {"family": "temporal_calibration", "query": "quantum hardware calibration data temporal stability"},
+    {"family": "qubit_mapping", "query": "calibration aware noise aware qubit mapping variability"},
+    {"family": "recalibration", "query": "quantum computer recalibration cadence adaptive calibration"},
+    {"family": "change_detection", "query": "quantum device drift change point detection monitoring"},
+    {"family": "tls_noise", "query": "superconducting qubit T1 fluctuations TLS telegraph noise"},
+    {"family": "selection_bias", "query": "winner's curse selection optimism noisy ranking best arm"},
+    {"family": "selective_inference", "query": "selective inference winner selection empirical Bayes shrinkage ranking"},
+    {"family": "ranking_stability", "query": "temporal ranking stability noisy measurements top k selection"},
+    {"family": "sequential_inference", "query": "confidence sequences anytime valid monitoring drift change detection"},
+    {"family": "concept_drift", "query": "model monitoring certificate expiration concept drift safe deployment"},
+    {"family": "robust_decision", "query": "distributionally robust decision making partial identification abstention drift"},
+    {"family": "quantum_data", "query": "public dataset IBM quantum calibration history"},
+    {"family": "quantum_reliability", "query": "application aware quantum hardware characterization reliability"},
+    {"family": "crosstalk_context", "query": "simultaneous randomized benchmarking crosstalk context quantum processor"}
+  ]
+}

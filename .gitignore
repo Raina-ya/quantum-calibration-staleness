@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+tmp/
+
+# Raw vendor snapshots remain local until redistribution terms are resolved.
+data/raw/
+
+# Rebuilt from local snapshots; commit compact summaries instead.
+data/processed/*.csv

@@ -1,0 +1,62 @@
+{
+  "status": "metadata_panel_audit",
+  "backends": {
+    "ibm_fez": {
+      "snapshot_count": 35,
+      "row_count": 181343,
+      "metric_count": 10,
+      "schema_signature_counts": {
+        "db7746c57c5e": 17,
+        "39f34d94ef56": 8,
+        "b5f06a1819a2": 10
+      },
+      "rows_with_measurement_time_reused_across_snapshots": 8957,
+      "maximum_snapshot_reuse_for_one_measurement": 14
+    },
+    "ibm_kingston": {
+      "snapshot_count": 35,
+      "row_count": 188309,
+      "metric_count": 10,
+      "schema_signature_counts": {
+        "db7746c57c5e": 17,
+        "39f34d94ef56": 8,
+        "b5f06a1819a2": 10
+      },
+      "rows_with_measurement_time_reused_across_snapshots": 6339,
+      "maximum_snapshot_reuse_for_one_measurement": 17
+    },
+    "ibm_marrakesh": {
+      "snapshot_count": 35,
+      "row_count": 181183,
+      "metric_count": 10,
+      "schema_signature_counts": {
+        "db7746c57c5e": 17,
+        "39f34d94ef56": 8,
+        "b5f06a1819a2": 10
+      },
+      "rows_with_measurement_time_reused_across_snapshots": 6037,
+      "maximum_snapshot_reuse_for_one_measurement": 23
+    }
+  },
+  "metric_comparability": {
+    "shared_metric_count": 10,
+    "union_metric_count": 10,
+    "shared_metrics": [
+      "T1",
+      "T2",
+      "gate_error",
+      "gate_length",
+      "init_error",
+      "prob_meas0_prep1",
+      "prob_meas1_prep0",
+      "readout_error",
+      "readout_length",
+      "threshold"
+    ],
+    "backend_specific_metrics": {
+      "ibm_fez": [],
+      "ibm_kingston": [],
+      "ibm_marrakesh": []
+    }
+  }
+}

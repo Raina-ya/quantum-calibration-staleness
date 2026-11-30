@@ -1,0 +1,66 @@
+{
+  "status": "descriptive_data_quality_audit_not_physical_drift",
+  "backend": "ibm_kingston",
+  "snapshot_count": 35,
+  "property_count": 188309,
+  "backend_minus_property_time_hours": {
+    "count": 188309,
+    "min": -2.851071628611111,
+    "median": 5.0055555555555555,
+    "p90": 24.158055555555556,
+    "p99": 206.48527777777778,
+    "max": 2855.2225
+  },
+  "anomaly_counts": {
+    "property_time_after_backend_time": 2774,
+    "older_than_24_hours": 20033,
+    "older_than_7_days": 3445
+  },
+  "selected_metrics": {
+    "gate_error": {
+      "count": 65044,
+      "min": -2.851071628611111,
+      "median": 12.62888888888889,
+      "p90": 36.69138888888889,
+      "p99": 206.48611111111111,
+      "max": 608.1561111111112
+    },
+    "readout_error": {
+      "count": 5460,
+      "min": 0.13083333333333333,
+      "median": 2.5966666666666667,
+      "p90": 6.660277777777778,
+      "p99": 20.718888888888888,
+      "max": 20.718888888888888
+    },
+    "T1": {
+      "count": 5425,
+      "min": 0.019166666666666665,
+      "median": 6.663611111111111,
+      "p90": 23.719166666666666,
+      "p99": 86.17027777777778,
+      "max": 1170.796388888889
+    },
+    "T2": {
+      "count": 5423,
+      "min": 0.005833333333333334,
+      "median": 6.3405555555555555,
+      "p90": 21.913888888888888,
+      "p99": 86.16361111111111,
+      "max": 2651.717222222222
+    }
+  },
+  "within_snapshot_range_hours": {
+    "count": 35,
+    "min": 164.9425644136111,
+    "median": 1182.5291968583333,
+    "p90": 2483.657870532778,
+    "p99": 2855.250043538333,
+    "max": 2855.250043538333
+  },
+  "interpretation_boundary": [
+    "The difference is timestamp metadata, not a direct observation of physical drift.",
+    "Negative differences require API-semantic, time-zone, and historical-reconstruction checks.",
+    "Extreme positive differences may reflect retained measurements, missing refreshes, or reconstruction artifacts."
+  ]
+}
