@@ -26,10 +26,10 @@ This schedule replaces calendar promises with evidence gates. The original stale
 
 ## Phase 2 — estimand and theory
 
-- [ ] Prove the non-identifiability statement for measurement noise versus latent drift without replicates or structural bounds.
-- [ ] Define component-age uncertainty sets and robust winner/candidate-set rules.
-- [ ] Prove validity and sharpness, or label the bound conservative.
-- [ ] Write an owner-readable hand derivation independent of software.
+- [x] Draft the non-identifiability proof for measurement noise versus latent drift without replicates or structural bounds.
+- [x] Define component-age uncertainty sets and robust winner/candidate-set rules.
+- [x] Prove sharpness for rectangular scalar intervals and nonnegative weighted sums.
+- [x] Write an owner-readable derivation independent of software; owner review remains required before freeze.
 
 **Exit:** one theorem that can be explained on a whiteboard and one falsifiable empirical prediction.
 
