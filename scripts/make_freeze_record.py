@@ -78,7 +78,7 @@ def build_freeze_record(
     }
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--grant", action="append", required=True, help="split to grant; repeatable")
     parser.add_argument("--external", default="")
@@ -100,9 +100,11 @@ def main() -> None:
     try:
         verify_freeze_record(output, ROOT)
         print(f"freeze record written and verified: {output} commit={record['commit']}")
+        return 0
     except SplitAccessError as error:
         print(f"freeze record written but NOT valid yet: {error}")
+        return 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
