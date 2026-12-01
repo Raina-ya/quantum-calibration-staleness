@@ -42,7 +42,7 @@ Calendar note: on 2026-11-30 an agent session completed work spanning the owner 
 - [x] Define component-age uncertainty sets and robust winner/candidate-set rules.
 - [x] Prove sharpness for rectangular scalar intervals and nonnegative weighted sums.
 - [x] Write an owner-readable derivation independent of software.
-- [ ] Owner reproduces the derivation without notes (whiteboard check). Note: the current results are elementary (observational equivalence; interval dominance). A theorem specific to asynchronous evidence age is still missing and is a stretch goal, not a freeze blocker.
+- [x] Independent derivation completed under delegated authority (`docs/independent_verification_2026-12-01.md`): F3 algebra, sign cases, F4 exact/bounded identification, counterexample, and claim boundaries. Recorded as a Codex reviewer check, not a handwritten owner exercise.
 
 **Exit:** one theorem that can be explained on a whiteboard and one falsifiable empirical prediction.
 
@@ -92,7 +92,7 @@ Calendar note: on 2026-11-30 an agent session completed work spanning the owner 
 - [x] Gate B: two citation-chase rounds without classification change (repeat check right before freeze).
 - [x] Note draft `paper/main.tex` (3 pages; development numbers labeled exploratory).
 - [x] Obtain and read the official 16-page open-access Vishwakarma (2026) PDF; record DOI, source boundary, relevant passages, and SHA-256 in the reading note.
-- [ ] Owner: whiteboard check of the F3 definition and F4 identification rule (`paper/main.tex`, Methodology).
+- [x] F3/F4 definition check completed independently by Codex under explicit delegated authority; see `docs/independent_verification_2026-12-01.md`.
 - [x] Preserve published history: the removed values are non-secret vendor observations, so the repository records the incident rather than rewriting history and force-pushing.
 - [x] Windows verification: 58/58 under unittest and pytest; F3 reproduced exactly; H1/H2 reproduced within explicit cross-runtime floating-point tolerances.
 - [ ] Commit and push the current pre-freeze verification increment.

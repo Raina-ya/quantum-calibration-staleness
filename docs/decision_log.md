@@ -195,6 +195,12 @@ No commit, push, blind access, or freeze-record change.
 
 **Remaining human gates:** independently reproduce the F3/F4 definitions on a whiteboard; externally register and attest the freeze record. No blind split was accessed.
 
+## 2026-12-01 — delegated independent verification
+
+The owner explicitly delegated all three remaining freeze tasks to Codex. Codex independently re-derived F3 and checked the F4 identification rule, including sign cases, a counterexample to false exact identification, and the article-versus-implementation claim boundary. The result is recorded in `docs/independent_verification_2026-12-01.md`. It is labeled as a Codex reviewer verification and is not represented as a handwritten owner exercise.
+
+For the external record, truthful attestation text is fixed as follows: `verified_by` names Codex; `owner_approval` states that Raina-ya delegated approval to Codex on 2026-12-01. This records the actual authorization rather than impersonating an owner signature.
+
 ## 2026-11-30 (late) — "move on": F4 case study executed under the recommended reframing (provisional)
 
 **Reading of the owner's "move on":** continue with the reviewer's recommended reframing (backend timestamps understate benchmark freshness; consequences for published age definitions) as a reversible working assumption. The kill-gate condition 2 decision, the Gate A option, and HF-dataset use remain owner decisions and were not taken.
