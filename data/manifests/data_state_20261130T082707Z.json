@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-11-30T08:27:07.745763+00:00",
+  "scope": [
+    "data/processed",
+    "data/summaries"
+  ],
+  "files": [
+    {
+      "path": "data/processed/ibm_fez_property_timestamps.csv",
+      "bytes": 32705415,
+      "sha256": "2bae85e94719f284b71628155aecf3e16aa40115f82b22941081afaba170b57c"
+    },
+    {
+      "path": "data/processed/ibm_kingston_property_timestamps.csv",
+      "bytes": 34936910,
+      "sha256": "ec117cbf1a8fd01e884d9ccf9dd921214577452fdce8387013a20e9661d6306b"
+    },
+    {
+      "path": "data/processed/ibm_marrakesh_property_timestamps.csv",
+      "bytes": 33745251,
+      "sha256": "659a5dddf05d7056262b3959920115a061265ab5063176187714bfa84fbf1083"
+    },
+    {
+      "path": "data/processed/property_event_panel.csv",
+      "bytes": 116713079,
+      "sha256": "307df31af3e3fa78b18d393322a7a740f05dd44eec8461f375e449e61e8976f6"
+    },
+    {
+      "path": "data/summaries/cross_backend_panel_audit.json",
+      "bytes": 1626,
+      "sha256": "5b38cd168de18731370b922d97ae155e4846e7a0bfc23e2e9e441b7a928f77e7"
+    },
+    {
+      "path": "data/summaries/development_baselines.json",
+      "bytes": 6192,
+      "sha256": "8e9025ed64cf5acf3f8a6eecc40ed4097e05342581b7fa446b6f3d8b78fcc01a"
+    },
+    {
+      "path": "data/summaries/development_dynamics.json",
+      "bytes": 1797,
+      "sha256": "395ca5530a02fcc5a29c1ea7b354968953dc0afb24bc01a7e650911064bacb9c"
+    },
+    {
+      "path": "data/summaries/development_selection_sensitivity.json",
+      "bytes": 21484,
+      "sha256": "4ecac64953a35f57c6c71af5bd27a14c85a4fc71d5ee53a3a58d4d552d68e68e"
+    },
+    {
+      "path": "data/summaries/ibm_fez_timestamp_audit.json",
+      "bytes": 1997,
+      "sha256": "859b1670d3f7e372d8da02721ded8c120faa0ec5a7292b31d5d63a377e1844a4"
+    },
+    {
+      "path": "data/summaries/ibm_kingston_timestamp_audit.json",
+      "bytes": 1999,
+      "sha256": "d330273d95212ae4877bcbffe588b73a9cb1963f0096681d1eb210d137dd45fc"
+    },
+    {
+      "path": "data/summaries/ibm_marrakesh_timestamp_audit.json",
+      "bytes": 1981,
+      "sha256": "328eed53e6195b42eb118cbdcc85829b85cb84e8594c448e0d8553d69380adc1"
+    },
+    {
+      "path": "data/summaries/property_event_panel_audit.json",
+      "bytes": 763,
+      "sha256": "3be56bbe3c9aba3bc10d29b38eaf8ac1d8ec68858f3d5210eb5cba0e0dd49a1c"
+    }
+  ],
+  "confirmatory_status": "The original validation/holdout partitions are contaminated for prospective claims after a documented one-coupler display incident; this manifest records state, not blindness."
+}

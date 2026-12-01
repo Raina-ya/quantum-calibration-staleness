@@ -1,4 +1,4 @@
-﻿"""Read-only feasibility probe for historical IBM backend properties.
+"""Read-only feasibility probe for historical IBM backend properties.
 
 The script prints no credentials and submits no QPU jobs.
 """
@@ -66,6 +66,10 @@ def main() -> None:
         )
 
     manifest_path = output / "manifest.json"
+    if manifest_path.exists():
+        # Raw snapshots are append-only; keep the previous run's manifest instead of overwriting it.
+        stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        manifest_path.rename(output / f"manifest_superseded_{stamp}.json")
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     distinct = len({item.get("sha256") for item in manifest if item["status"] == "ok"})
     print(f"requests={len(manifest)} distinct_snapshots={distinct} manifest={manifest_path}")

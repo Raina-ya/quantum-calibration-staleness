@@ -1,0 +1,177 @@
+{
+  "status": "development_only_baseline_comparison",
+  "selection_rule": "select from all current candidates before checking next-snapshot availability",
+  "missing_outcome_rule": "Report missingness separately. Complete-case regret drops missing selected candidates; the identification interval imputes zero regret at the lower bound and 1-oracle at the upper bound.",
+  "policies": {
+    "latest": {
+      "comparisons": 120,
+      "observed_next_value_comparisons": 120,
+      "selected_missing_or_unavailable_next_rate": 0.0,
+      "complete_case_mean_regret": 0.0004505942084891329,
+      "complete_case_median_regret": 0.00027700825160902054,
+      "complete_case_p95_regret": 0.001480796183232297,
+      "complete_case_cvar95_regret": 0.0025207513065585835,
+      "mean_regret_identification_interval": [
+        0.0004505942084891329,
+        0.0004505942084891329
+      ],
+      "complete_case_future_winner_rate": 0.13333333333333333
+    },
+    "rolling4_mean": {
+      "comparisons": 120,
+      "observed_next_value_comparisons": 120,
+      "selected_missing_or_unavailable_next_rate": 0.0,
+      "complete_case_mean_regret": 0.0014559840412816203,
+      "complete_case_median_regret": 0.0002712996049420574,
+      "complete_case_p95_regret": 0.001655709357634566,
+      "complete_case_cvar95_regret": 0.019830675328435497,
+      "mean_regret_identification_interval": [
+        0.0014559840412816203,
+        0.0014559840412816203
+      ],
+      "complete_case_future_winner_rate": 0.20833333333333334
+    },
+    "all_history_mean": {
+      "comparisons": 120,
+      "observed_next_value_comparisons": 120,
+      "selected_missing_or_unavailable_next_rate": 0.0,
+      "complete_case_mean_regret": 0.0014613267734699398,
+      "complete_case_median_regret": 0.00020691670440216303,
+      "complete_case_p95_regret": 0.0017734503168300164,
+      "complete_case_cvar95_regret": 0.020000380611933922,
+      "mean_regret_identification_interval": [
+        0.0014613267734699398,
+        0.0014613267734699398
+      ],
+      "complete_case_future_winner_rate": 0.20833333333333334
+    },
+    "rolling4_mean_plus_sd": {
+      "comparisons": 120,
+      "observed_next_value_comparisons": 120,
+      "selected_missing_or_unavailable_next_rate": 0.0,
+      "complete_case_mean_regret": 0.0015938048627966972,
+      "complete_case_median_regret": 0.00028475557748022795,
+      "complete_case_p95_regret": 0.0018712212539643003,
+      "complete_case_cvar95_regret": 0.021475158916962937,
+      "mean_regret_identification_interval": [
+        0.0015938048627966972,
+        0.0015938048627966972
+      ],
+      "complete_case_future_winner_rate": 0.175
+    }
+  },
+  "differences_vs_latest": {
+    "rolling4_mean": {
+      "mean": {
+        "difference_minus_latest": 0.0010171568802245284,
+        "block_bootstrap_95_interval": [
+          -6.381468491951372e-05,
+          0.003087009654561626
+        ]
+      },
+      "p95": {
+        "difference_minus_latest": 8.595986917270139e-05,
+        "block_bootstrap_95_interval": [
+          -0.000413038870569038,
+          0.0006310181447380658
+        ]
+      },
+      "cvar95": {
+        "difference_minus_latest": 0.016726666889653814,
+        "block_bootstrap_95_interval": [
+          -0.0006713322539663412,
+          0.05269896781947082
+        ]
+      },
+      "missing_rate": {
+        "difference_minus_latest": 0.0,
+        "block_bootstrap_95_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "all_history_mean": {
+      "mean": {
+        "difference_minus_latest": 0.0010225153712293275,
+        "block_bootstrap_95_interval": [
+          -9.627051262639443e-05,
+          0.0030913837174627715
+        ]
+      },
+      "p95": {
+        "difference_minus_latest": 0.0003336058336994615,
+        "block_bootstrap_95_interval": [
+          -0.0001311680282678751,
+          0.0010695599585364979
+        ]
+      },
+      "cvar95": {
+        "difference_minus_latest": 0.016813529287172287,
+        "block_bootstrap_95_interval": [
+          -0.0010239571044538581,
+          0.05276829342317858
+        ]
+      },
+      "missing_rate": {
+        "difference_minus_latest": 0.0,
+        "block_bootstrap_95_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "rolling4_mean_plus_sd": {
+      "mean": {
+        "difference_minus_latest": 0.0011555690662404222,
+        "block_bootstrap_95_interval": [
+          -1.0416079628174785e-05,
+          0.003229174495484409
+        ]
+      },
+      "p95": {
+        "difference_minus_latest": 0.0005463685293702277,
+        "block_bootstrap_95_interval": [
+          -0.0002129498570198618,
+          0.002582311695683376
+        ]
+      },
+      "cvar95": {
+        "difference_minus_latest": 0.01829533215116506,
+        "block_bootstrap_95_interval": [
+          -0.00035679718492131205,
+          0.05399788916475074
+        ]
+      },
+      "missing_rate": {
+        "difference_minus_latest": 0.0,
+        "block_bootstrap_95_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "backend-week clusters containing both gate families when available",
+    "method": "circular moving-block bootstrap",
+    "block_length_weeks": 4,
+    "replicates": 2000,
+    "seed": 20261130
+  },
+  "extreme_event_audit": {
+    "backend": "ibm_kingston",
+    "gate": "cz",
+    "candidate": "cz:82,83",
+    "decision_time": "2026-04-20T07:33:42.099369+00:00",
+    "next_decision_time": "2026-04-27T07:33:42.099369+00:00",
+    "current_value": 0.0010725970624964887,
+    "next_value": 0.1255204778031331,
+    "next_oracle_value": 0.0008347988457807765,
+    "sentinel_value": false,
+    "directional_values_equal": true,
+    "operational_state_available": false,
+    "interpretation": "single extreme vendor-reported event of unknown cause; retained but not used alone to characterize a selector"
+  },
+  "interpretation_boundary": "Policy development uses future vendor-reported gate error, not latent error or application fidelity. Intervals quantify snapshot dependence under the stated bootstrap only. Existing validation and holdout partitions are contaminated for prospective claims; see docs/decision_log.md."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "split_manifest_current_later_partitions_exploratory",
+  "confirmatory_note": "One named coupler's later-partition values were displayed during a diagnostic after this panel was built. The partitions are not untouched confirmatory evidence; see docs/decision_log.md.",
+  "rows": 550835,
+  "distinct_event_ids": 539527,
+  "conflicting_event_value_count": 0,
+  "appearance_counts_by_backend_and_split": {
+    "ibm_fez:development": 95885,
+    "ibm_fez:validation": 42017,
+    "ibm_fez:holdout": 43441,
+    "ibm_kingston:development": 102743,
+    "ibm_kingston:validation": 42067,
+    "ibm_kingston:holdout": 43499,
+    "ibm_marrakesh:development": 95365,
+    "ibm_marrakesh:validation": 42209,
+    "ibm_marrakesh:holdout": 43609
+  }
+}

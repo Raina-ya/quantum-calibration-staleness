@@ -1,0 +1,13 @@
+feature,description
+F1,"Separates request/decision time, backend last_update_date, and per-property measurement time"
+F2,Computes per-property evidence age
+F3,Quantifies how far backend last_update_date understates per-property benchmark age (distribution; >24/72/168 h shares)
+F4,Links the understatement to calibration-age definitions used in published calibration-aware compilation studies
+F5,Detects measurement reuse across snapshots from per-property timestamps
+F6,Within-snapshot batch structure (age IQR) and straggler share for decision-relevant components
+F7,Snapshot-level staleness/expiry labels for users
+F8,Schema/telemetry regime audit (multiple named definitions)
+F9,"Integrity states: unavailable sentinel, directional consistency, cutoff-order violations"
+F10,"Value-blind, fail-closed audit with blind temporal windows"
+F11,Tests incremental predictive signal of benchmark age beyond backend age for a downstream selection outcome
+F12,Redistributable public dataset of the underlying metadata

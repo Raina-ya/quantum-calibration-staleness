@@ -9,3 +9,10 @@ data/raw/
 
 # Rebuilt from local snapshots; commit compact summaries instead.
 data/processed/*.csv
+
+# Freeze record references the commit it freezes, so it cannot live inside that commit.
+# Keep it local and copy it verbatim into the external registration.
+docs/freeze_record.json
+
+# Value-free timestamp projections are rebuilt locally from the panel.
+data/interim/

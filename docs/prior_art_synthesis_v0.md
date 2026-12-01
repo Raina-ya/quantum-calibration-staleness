@@ -1,6 +1,6 @@
 # Prior-art synthesis v0
 
-Status: provisional after three discovery rounds and nine close-paper readings. This is not a novelty claim.
+Status: provisional after three discovery rounds and 13 close-paper readings. This is not a novelty claim.
 
 ## What is already established
 
@@ -15,6 +15,10 @@ Status: provisional after three discovery rounds and nine close-paper readings. 
 9. Winner's curse has already been demonstrated in hardware VQE using independent later remeasurement.
 10. Long-term calibration studies already use autocorrelation, clustering, and hardware validation to identify stable/noisy qubits.
 11. A 2026 three-processor QAOA study already combines calibration-aware ranking, hardware selection regret, temporal repeats, refresh, top alternatives, and abstention.
+12. Noisy-ranking work already represents ambiguous comparisons as partial orders or tied performance classes rather than forcing a total order.
+13. Robust quantum-characterization methods can use posterior sampling, tempered likelihoods, subsampling, and adaptive experimental design when shot-level likelihoods and controls are available.
+14. Calibration telemetry has been studied as an integrity surface: natural variation can hide manipulated values from simple point thresholds.
+15. Calibration-conditioned decoders already separate a slow hardware-embedding path from a folded low-latency inference path and test transfer to later snapshots.
 
 ## Superseded candidate gap
 
@@ -48,6 +52,14 @@ The primary outcome must initially be **future reported metric**, not applicatio
 - Independent winner remeasurement should include a same-future-epoch comparator so common drift can be differenced.
 - A top-k ensemble is an established baseline, not a proposed novelty.
 - Autocorrelation and stable/noisy clustering are established descriptive baselines, not main contributions.
+- Partial ranking is an established response to noisy ties; the possible contribution here is the mixed-age uncertainty construction and decision guarantee, not the graph representation itself.
+- Distribution-shift monitoring can flag telemetry changes but does not identify whether a change is drift, benchmark noise, schema change, or manipulation.
+- Active Bayesian characterization can resolve uncertainty that public point histories cannot; its assumptions must not be imported into retrospective vendor metadata.
+- Separating slow calibration processing from a fast decision path is a useful systems pattern if this project later adds an online prototype.
+
+## Development evidence boundary
+
+Exploratory development comparisons do not distinguish latest-value and historical-window policies once snapshot dependence is represented by a four-week block bootstrap. A single extreme vendor-reported event makes maximum regret unstable, so p95 and CVaR95 are reported instead. These results do not authorize an abstention-only contribution. Because the original ranking/regret framing collides with Vishwakarma (2026), the provisional working direction (route b) is a timestamp integrity audit with a snapshot-level staleness diagnostic. H1 (incremental predictive signal of benchmark age beyond backend age) is secondary, and freshness rules (H2) are exploratory. Development data show that gate-error age varies mainly between snapshots, so the "hidden within-snapshot asymmetry" framing is reported as a small straggler effect. Distinctness from Xu and Szefer (2023), Deng et al. (2025), and Vishwakarma (2026) must be shown in the feature matrix (kill-gate condition 2). See `docs/decision_log.md`.
 
 ## Round-2 questions
 
@@ -56,3 +68,16 @@ The primary outcome must initially be **future reported metric**, not applicatio
 3. Does Kurniawan et al.'s dataset/code permit direct replication of its historical-window result?
 4. Which statistical model separates measurement noise from latent drift with only irregular vendor snapshots?
 5. What guarantee is possible without replicate measurements at each timestamp?
+6. Can development-derived uncertainty sets retain useful coverage without importing the rare catastrophic tail of historical smoothing?
+
+## Route (b) collision update (2026-11-30)
+
+A public dataset (Hugging Face `phanerozoic/qiskit-calibration-drift`, CC-BY-4.0, same Heron backends, 30-min polling since 2026-01-31) already stores per-property `calibrated_time`, snapshot `last_update_date`, per-property age, and reuse flags. IBM documentation states that the two timestamps are independent. Separating the three times is therefore not a contribution. The remaining candidate gap is narrow:
+
+- quantifying how much the backend timestamp understates benchmark freshness for decision-relevant components;
+- showing that a published calibration-aware compilation study (Vishwakarma 2026, released code) defines calibration age with the backend timestamp;
+- H1 (incremental predictive signal).
+
+On 2026-12-01 this gap passed the collision gate only at **short technical/data-note scope**. F3 (quantified understatement) and F4 (consequences for a published backend-level age definition) are the core; the audit is the method, and the staleness labels are not claimed as novel. Full-paper scope requires the frozen H1 result to replicate in both blind windows.
+
+Details: `docs/collision_check_route_b.md`.

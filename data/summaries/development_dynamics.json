@@ -1,0 +1,56 @@
+{
+  "status": "development_only_observed_changes_not_identified_drift",
+  "metrics": {
+    "gate_error": {
+      "update_interval_hours": {
+        "count": 40220,
+        "median": 168.69194444444443,
+        "p90": 215.07972222222222,
+        "p99": 265.65166666666664,
+        "max": 482.9161111111111
+      },
+      "absolute_reported_change": {
+        "count": 40220,
+        "median": 0.00042711480829464576,
+        "p90": 0.0028888732470315204,
+        "p99": 0.02692581971521299,
+        "max": 0.14432059196891894
+      },
+      "absolute_reported_change_per_hour": {
+        "count": 40220,
+        "median": 2.5807634297671697e-06,
+        "p90": 1.8006635807535994e-05,
+        "p99": 0.00017442946365806727,
+        "max": 0.0025314040583166103
+      },
+      "unavailable_observations": 1860,
+      "excluded_availability_transitions": 1868
+    },
+    "readout_error": {
+      "update_interval_hours": {
+        "count": 9360,
+        "median": 168.6038888888889,
+        "p90": 205.9736111111111,
+        "p99": 243.44,
+        "max": 243.45666666666668
+      },
+      "absolute_reported_change": {
+        "count": 9360,
+        "median": 0.0030517578125,
+        "p90": 0.019287109375,
+        "p99": 0.1634521484375,
+        "max": 0.488525390625
+      },
+      "absolute_reported_change_per_hour": {
+        "count": 9360,
+        "median": 1.808709731988897e-05,
+        "p90": 0.0001179603667910642,
+        "p99": 0.0009958588739826285,
+        "max": 0.003949023732296393
+      },
+      "unavailable_observations": 0,
+      "excluded_availability_transitions": 0
+    }
+  },
+  "interpretation_boundary": "Successive reported changes combine latent drift, benchmark error, and possible method changes; their quantiles are sensitivity-grid anchors, not valid drift bounds."
+}

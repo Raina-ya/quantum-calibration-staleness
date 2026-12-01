@@ -23,7 +23,7 @@ def main() -> None:
             records = list(csv.DictReader(handle))
         by_snapshot = defaultdict(list)
         for record in records:
-            by_snapshot[record["snapshot_time"]].append(record)
+            by_snapshot[record["decision_time"]].append(record)
         signatures = Counter()
         reused_times = Counter()
         for snapshot_records in by_snapshot.values():

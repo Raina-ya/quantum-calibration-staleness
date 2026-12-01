@@ -1,0 +1,338 @@
+{
+  "status": "metadata_derived_case_study_not_a_hardware_claim",
+  "generated_at": "2026-11-30T09:05:18.691895+00:00",
+  "input_scope": {
+    "layouts": "data/external/vishwakarma2026_selection_layouts.json",
+    "layouts_sha256": "6add669e65886260c05acca666b445aa6c00a36e0c55148f145267f49abbf5a1",
+    "layouts_source": {
+      "work": "Vishwakarma 2026, Quantum Sci. Technol. 11 0450a5 (doi:10.1088/2058-9565/aeb8eb)",
+      "repository": "github.com/vishwaka-2419/calibration-aware-compilation-transfer",
+      "commit": "30d6ac6",
+      "license": "CC BY 4.0 (data, per DATA_LICENSE.md); attribution required",
+      "extracted_fields": "per-backend snapshot actual_update_datetime and retrieval/creation time; per-circuit backend, instance_id, depth, selector, physical_qubits. No scores, counts, or metric values were copied.",
+      "files": {
+        "manifests/primary_manifest_public.json": "22f435921b30759d6b2afa7278c27e75b534fd71e830364a80e63c6d1d2edbcc",
+        "manifests/refresh_manifest_public.json": "724b564c66b57132510920a7e7b32815a6694f6ecab428cf8d322fa42c43bc4e",
+        "published_data/refresh_diagnostics.csv": "0c10ad18a56a8a878d9e10c436b0b70fc0b04321052db5e5926b86f19327ccaa"
+      }
+    },
+    "projection": "data/interim/timestamp_projection_development.csv",
+    "projection_sha256": "214f515b1d62328d5b2d4ac1f3c461c1586b98ed27d26f79618396204fe2c5c5",
+    "splits": [
+      "development"
+    ]
+  },
+  "safe_fields_used": [
+    "backend",
+    "decision_time",
+    "backend_calibration_time",
+    "entity_type",
+    "entity",
+    "metric",
+    "measured_at",
+    "split",
+    "available",
+    "availability_source"
+  ],
+  "components": "T1, T2, readout_error of selected qubits; cz gate_error of hardware couplers with both endpoints selected (approximation to couplers used after routing)",
+  "identification_rule": "exact if the next weekly retrieval's latest measured_at <= selection time; else bounded [0, selection - previous retrieval's measured_at]",
+  "interpretation_boundary": "Metadata-derived comparison of two age definitions for the components a published study selected: backend-level age (selection time minus last_update_date, as in the study's released code) versus per-property benchmark age reconstructed from our weekly development snapshots. It does not evaluate, reproduce, or dispute the study's hardware results, which concern refresh benefit, and it makes no claim about device health. Ages are exact only when the bracketing weekly retrieval pins the latest measurement; otherwise only bounds are reported. Refresh-campaign selection times are approximate (manifest creation time).",
+  "by_campaign_backend": [
+    {
+      "campaign": "primary",
+      "selection_time_basis": "snapshots.<backend>.retrieved_at (exact)",
+      "backend": "ibm_fez",
+      "selection_time": "2026-07-26T17:56:17.588727+00:00",
+      "published_backend_age_h": 0.7473857574999999,
+      "layouts": 42,
+      "distinct_components": 168,
+      "identification_by_metric": {
+        "T1": {
+          "exact": 42,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "T2": {
+          "exact": 42,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "readout_error": {
+          "exact": 0,
+          "bounded": 42,
+          "unidentified_or_missing": 0
+        },
+        "gate_error": {
+          "exact": 40,
+          "bounded": 2,
+          "unidentified_or_missing": 0
+        }
+      },
+      "unavailable_components": 2,
+      "exact_component_age_h": {
+        "count": 124,
+        "min": 6.556274646388888,
+        "p10": 6.556552424166666,
+        "p25": 6.557107979722222,
+        "median": 10.767107979722223,
+        "p75": 10.768219090833334,
+        "p90": 10.768219090833334,
+        "p99": 35.66960797972222,
+        "max": 190.86738575750002
+      },
+      "share_exact": 0.7469879518072289,
+      "share_benchmark_age_certainly_gt_backend_age": 0.7469879518072289,
+      "share_benchmark_age_certainly_gt_backend_age_plus_24h": 0.024096385542168676,
+      "share_benchmark_age_possibly_gt_backend_age": 1.0,
+      "max_component_age_bounds_h": [
+        190.86738575750002,
+        190.86738575750002
+      ]
+    },
+    {
+      "campaign": "primary",
+      "selection_time_basis": "snapshots.<backend>.retrieved_at (exact)",
+      "backend": "ibm_kingston",
+      "selection_time": "2026-07-26T17:55:20.020736+00:00",
+      "published_backend_age_h": 23.36278353777778,
+      "layouts": 46,
+      "distinct_components": 165,
+      "identification_by_metric": {
+        "T1": {
+          "exact": 3,
+          "bounded": 38,
+          "unidentified_or_missing": 0
+        },
+        "T2": {
+          "exact": 1,
+          "bounded": 40,
+          "unidentified_or_missing": 0
+        },
+        "readout_error": {
+          "exact": 0,
+          "bounded": 41,
+          "unidentified_or_missing": 0
+        },
+        "gate_error": {
+          "exact": 42,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        }
+      },
+      "unavailable_components": 0,
+      "exact_component_age_h": {
+        "count": 46,
+        "min": 24.628061315555556,
+        "p10": 24.628061315555556,
+        "p25": 24.628686315555555,
+        "median": 24.629172426666667,
+        "p75": 24.629727982222224,
+        "p90": 76.18917242666666,
+        "p99": 155.3452418711111,
+        "max": 155.35111687111112
+      },
+      "share_exact": 0.2787878787878788,
+      "share_benchmark_age_certainly_gt_backend_age": 0.2787878787878788,
+      "share_benchmark_age_certainly_gt_backend_age_plus_24h": 0.03636363636363636,
+      "share_benchmark_age_possibly_gt_backend_age": 1.0,
+      "max_component_age_bounds_h": [
+        155.35111687111112,
+        180.2636168711111
+      ]
+    },
+    {
+      "campaign": "primary",
+      "selection_time_basis": "snapshots.<backend>.retrieved_at (exact)",
+      "backend": "ibm_marrakesh",
+      "selection_time": "2026-07-26T17:57:14.837131+00:00",
+      "published_backend_age_h": 0.4980103141666667,
+      "layouts": 43,
+      "distinct_components": 131,
+      "identification_by_metric": {
+        "T1": {
+          "exact": 2,
+          "bounded": 31,
+          "unidentified_or_missing": 0
+        },
+        "T2": {
+          "exact": 0,
+          "bounded": 33,
+          "unidentified_or_missing": 0
+        },
+        "readout_error": {
+          "exact": 0,
+          "bounded": 33,
+          "unidentified_or_missing": 0
+        },
+        "gate_error": {
+          "exact": 0,
+          "bounded": 32,
+          "unidentified_or_missing": 0
+        }
+      },
+      "unavailable_components": 0,
+      "exact_component_age_h": {
+        "count": 2,
+        "min": 16.387176980833335,
+        "p10": 16.387260314166667,
+        "p25": 16.387385314166668,
+        "median": 16.3875936475,
+        "p75": 16.387801980833334,
+        "p90": 16.387926980833335,
+        "p99": 16.388001980833334,
+        "max": 16.388010314166667
+      },
+      "share_exact": 0.015267175572519083,
+      "share_benchmark_age_certainly_gt_backend_age": 0.015267175572519083,
+      "share_benchmark_age_certainly_gt_backend_age_plus_24h": 0.0,
+      "share_benchmark_age_possibly_gt_backend_age": 1.0,
+      "max_component_age_bounds_h": [
+        16.388010314166667,
+        183.6863436475
+      ]
+    },
+    {
+      "campaign": "refresh",
+      "selection_time_basis": "manifest created_at (APPROXIMATE upper bound; retrieved_at not published)",
+      "backend": "ibm_fez",
+      "selection_time": "2026-08-08T09:44:31.557259+00:00",
+      "published_backend_age_h": 30.37571034972222,
+      "layouts": 6,
+      "distinct_components": 51,
+      "identification_by_metric": {
+        "T1": {
+          "exact": 13,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "T2": {
+          "exact": 13,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "readout_error": {
+          "exact": 13,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "gate_error": {
+          "exact": 12,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        }
+      },
+      "unavailable_components": 0,
+      "exact_component_age_h": {
+        "count": 51,
+        "min": 30.915988127499997,
+        "p10": 30.915988127499997,
+        "p25": 36.829321460833334,
+        "median": 48.247654794166664,
+        "p75": 48.248488127499996,
+        "p90": 48.249043683055554,
+        "p99": 48.249043683055554,
+        "max": 48.249043683055554
+      },
+      "share_exact": 1.0,
+      "share_benchmark_age_certainly_gt_backend_age": 1.0,
+      "share_benchmark_age_certainly_gt_backend_age_plus_24h": 0.0,
+      "share_benchmark_age_possibly_gt_backend_age": 1.0,
+      "max_component_age_bounds_h": [
+        48.249043683055554,
+        48.249043683055554
+      ]
+    },
+    {
+      "campaign": "refresh",
+      "selection_time_basis": "manifest created_at (APPROXIMATE upper bound; retrieved_at not published)",
+      "backend": "ibm_kingston",
+      "selection_time": "2026-08-08T09:44:31.557259+00:00",
+      "published_backend_age_h": 0.5032103497222222,
+      "layouts": 6,
+      "distinct_components": 78,
+      "identification_by_metric": {
+        "T1": {
+          "exact": 0,
+          "bounded": 20,
+          "unidentified_or_missing": 0
+        },
+        "T2": {
+          "exact": 0,
+          "bounded": 20,
+          "unidentified_or_missing": 0
+        },
+        "readout_error": {
+          "exact": 0,
+          "bounded": 20,
+          "unidentified_or_missing": 0
+        },
+        "gate_error": {
+          "exact": 0,
+          "bounded": 18,
+          "unidentified_or_missing": 0
+        }
+      },
+      "unavailable_components": 0,
+      "exact_component_age_h": null,
+      "share_exact": 0.0,
+      "share_benchmark_age_certainly_gt_backend_age": 0.0,
+      "share_benchmark_age_certainly_gt_backend_age_plus_24h": 0.0,
+      "share_benchmark_age_possibly_gt_backend_age": 1.0,
+      "max_component_age_bounds_h": [
+        0.0,
+        159.25432146083335
+      ]
+    },
+    {
+      "campaign": "refresh",
+      "selection_time_basis": "manifest created_at (APPROXIMATE upper bound; retrieved_at not published)",
+      "backend": "ibm_marrakesh",
+      "selection_time": "2026-08-08T09:44:31.557259+00:00",
+      "published_backend_age_h": 30.41432146083333,
+      "layouts": 6,
+      "distinct_components": 47,
+      "identification_by_metric": {
+        "T1": {
+          "exact": 12,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "T2": {
+          "exact": 12,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "readout_error": {
+          "exact": 12,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        },
+        "gate_error": {
+          "exact": 11,
+          "bounded": 0,
+          "unidentified_or_missing": 0
+        }
+      },
+      "unavailable_components": 0,
+      "exact_component_age_h": {
+        "count": 47,
+        "min": 33.35876590527778,
+        "p10": 33.3594881275,
+        "p25": 33.36696034972222,
+        "median": 33.999043683055554,
+        "p75": 44.143904794166666,
+        "p90": 54.290432571944436,
+        "p99": 117.26419923861101,
+        "max": 170.90709923861112
+      },
+      "share_exact": 1.0,
+      "share_benchmark_age_certainly_gt_backend_age": 1.0,
+      "share_benchmark_age_certainly_gt_backend_age_plus_24h": 0.02127659574468085,
+      "share_benchmark_age_possibly_gt_backend_age": 1.0,
+      "max_component_age_bounds_h": [
+        170.90709923861112,
+        170.90709923861112
+      ]
+    }
+  ]
+}

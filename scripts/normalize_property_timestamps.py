@@ -16,11 +16,13 @@ def parse_time(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def rows(snapshot: dict, source: Path):
-    snapshot_time = parse_time(snapshot["last_update_date"])
+def rows(snapshot: dict, source: Path, requested_at: str):
+    decision_time = parse_time(requested_at)
+    backend_calibration_time = parse_time(snapshot["last_update_date"])
     common = {
         "backend": snapshot["backend_name"],
-        "snapshot_time": snapshot_time.isoformat(),
+        "decision_time": decision_time.isoformat(),
+        "backend_calibration_time": backend_calibration_time.isoformat(),
         "source_file": source.name,
     }
     for qubit, properties in enumerate(snapshot.get("qubits", [])):
@@ -33,7 +35,7 @@ def rows(snapshot: dict, source: Path):
                 "value": item.get("value"),
                 "unit": item.get("unit", ""),
                 "measured_at": measured.isoformat(),
-                "age_hours": (snapshot_time - measured).total_seconds() / 3600,
+                "age_hours": (decision_time - measured).total_seconds() / 3600,
             }
     for gate in snapshot.get("gates", []):
         entity = f'{gate["gate"]}:{",".join(map(str, gate["qubits"]))}'
@@ -46,7 +48,7 @@ def rows(snapshot: dict, source: Path):
                 "value": item.get("value"),
                 "unit": item.get("unit", ""),
                 "measured_at": measured.isoformat(),
-                "age_hours": (snapshot_time - measured).total_seconds() / 3600,
+                "age_hours": (decision_time - measured).total_seconds() / 3600,
             }
 
 
@@ -60,16 +62,15 @@ def main() -> None:
     output = output_dir / f"{args.backend}_property_timestamps.csv"
     records = []
     manifest_path = source_dir / "manifest.json"
-    if manifest_path.exists():
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        paths = [ROOT / item["file"] for item in manifest if item["status"] == "ok"]
-    else:
-        paths = sorted(path for path in source_dir.glob("*.json") if path.name != "manifest.json")
-    for path in paths:
+    if not manifest_path.exists():
+        raise FileNotFoundError("manifest.json is required to recover the requested decision time")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    entries = [(ROOT / item["file"], item["requested_at"]) for item in manifest if item["status"] == "ok"]
+    for path, requested_at in entries:
         snapshot = json.loads(path.read_text(encoding="utf-8"))
-        records.extend(rows(snapshot, path))
+        records.extend(rows(snapshot, path, requested_at))
     fields = [
-        "backend", "snapshot_time", "entity_type", "entity", "metric",
+        "backend", "decision_time", "backend_calibration_time", "entity_type", "entity", "metric",
         "value", "unit", "measured_at", "age_hours", "source_file",
     ]
     with output.open("w", newline="", encoding="utf-8") as handle:

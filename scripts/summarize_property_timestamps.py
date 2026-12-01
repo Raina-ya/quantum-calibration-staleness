@@ -42,15 +42,15 @@ def main() -> None:
         age = float(record["age_hours"])
         ages.append(age)
         by_metric[record["metric"]].append(age)
-        by_snapshot[record["snapshot_time"]].append(age)
+        by_snapshot[record["decision_time"]].append(age)
     summary = {
         "status": "descriptive_data_quality_audit_not_physical_drift",
         "backend": records[0]["backend"],
         "snapshot_count": len(by_snapshot),
         "property_count": len(records),
-        "backend_minus_property_time_hours": describe(ages),
+        "decision_minus_property_time_hours": describe(ages),
         "anomaly_counts": {
-            "property_time_after_backend_time": sum(age < 0 for age in ages),
+            "property_time_after_decision_time": sum(age < 0 for age in ages),
             "older_than_24_hours": sum(age > 24 for age in ages),
             "older_than_7_days": sum(age > 168 for age in ages),
         },
@@ -59,12 +59,12 @@ def main() -> None:
             for metric in ("gate_error", "readout_error", "T1", "T2")
             if by_metric[metric]
         },
-        "within_snapshot_range_hours": describe(
+        "within_decision_snapshot_range_hours": describe(
             [max(values) - min(values) for values in by_snapshot.values()]
         ),
         "interpretation_boundary": [
             "The difference is timestamp metadata, not a direct observation of physical drift.",
-            "Negative differences require API-semantic, time-zone, and historical-reconstruction checks.",
+            "Negative differences would violate the requested historical cutoff and require investigation.",
             "Extreme positive differences may reflect retained measurements, missing refreshes, or reconstruction artifacts.",
         ],
     }

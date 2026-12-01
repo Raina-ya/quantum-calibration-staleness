@@ -1,0 +1,166 @@
+{
+  "status": "candidate_not_frozen",
+  "decision_metrics": [
+    "gate_error"
+  ],
+  "two_qubit_gates": [
+    "cz",
+    "rzz"
+  ],
+  "candidate_identity": "undirected_physical_coupler",
+  "directional_timestamp_rule": "use_older_measurement_time",
+  "unavailable_gate_error_threshold": 1.0,
+  "negative_age_rule": "exclude_as_cutoff_order_violation",
+  "partitions_per_backend": {
+    "development_snapshots": 21,
+    "validation_snapshots": 7,
+    "holdout_snapshots": 7,
+    "status_of_validation_and_holdout": "exploratory_only_contaminated"
+  },
+  "primary_empirical_outputs": [
+    "audit_tables",
+    "staleness_diagnostic_per_snapshot"
+  ],
+  "primary_predictive_comparator": "latest_reported_value",
+  "interpretation_boundary": "Outcomes are vendor-reported gate error, not latent error or application fidelity. Candidate sets are sensitivity outputs. Existing validation and holdout partitions are exploratory after a documented local contamination incident; confirmation uses blind backcast and forward windows.",
+  "direction": "route_b_timestamp_integrity_audit_and_snapshot_staleness_diagnostic_provisional_not_freeze_ready",
+  "sensitivity_model": {
+    "half_width": "e + d * evidence_age_hours",
+    "e_grid": [
+      "zero",
+      "half_development_median_absolute_reported_change",
+      "half_development_p90_absolute_reported_change"
+    ],
+    "d_grid": [
+      "zero",
+      "development_median_absolute_reported_change_per_hour",
+      "development_p90_absolute_reported_change_per_hour",
+      "development_p99_absolute_reported_change_per_hour"
+    ],
+    "status": "sensitivity_only_not_identified"
+  },
+  "freshness_threshold_hours": 72.0,
+  "freshness_threshold_source": "development p90 of cz/rzz gate_error evidence ages; identical (72.00498 h) for directional rows and canonical undirected couplers; ages only",
+  "secondary_outputs": [
+    "selection_optimism",
+    "age_penalty_selector_change_rate",
+    "robust_unique_winner_rate",
+    "candidate_set_size",
+    "ranking_persistence_by_staleness_status",
+    "top_k_retention_by_staleness_status"
+  ],
+  "blind_windows": {
+    "backcast_blind": {
+      "request_start": "2025-11-03",
+      "request_end": "2026-03-30",
+      "cadence": "weekly",
+      "pre_freeze_access": "none; schema compatibility judged from IBM documentation and development snapshots",
+      "post_freeze_first_step": "value-blind schema probe (full payload retrieved, no values persisted; hashes recorded)",
+      "retrieval_status": "not retrieved by this project as of 2026-11-30"
+    },
+    "forward_blind": {
+      "start": "after_external_freeze",
+      "cadence": "weekly"
+    }
+  },
+  "split_access": "quantum_calibration_staleness.read_panel_rows; development only unless docs/freeze_record.json grants a split",
+  "h1": {
+    "role": "secondary_predictive_no_causal_claim",
+    "question": "incremental predictive signal of benchmark age beyond backend age",
+    "outcome_views": [
+      "raw_next_change",
+      "measurement_interval",
+      "change_per_hour",
+      "next_snapshot_regret"
+    ],
+    "statistics": [
+      "spearman_benchmark_age",
+      "spearman_backend_age",
+      "partial_spearman_benchmark_age_given_backend_age",
+      "partial_spearman_raw_change_given_backend_age_and_interval"
+    ],
+    "strata": [
+      "backend",
+      "gate"
+    ],
+    "combination": "stratum_size_weighted_mean",
+    "bootstrap": "backend_week_circular_block_4_weeks",
+    "incremental_value_definition": "95% interval of partial association (given backend age) excludes zero",
+    "note": "predictor is mostly snapshot-level staleness (development within-snapshot coupler age IQR <= 1 h in every snapshot, typically seconds; stragglers about 1.4-3.6%)"
+  },
+  "h2": {
+    "role": "exploratory_no_success_criterion",
+    "rules": {
+      "R1": "exclude stragglers age > snapshot median + 24h",
+      "R2": "rolling4 mean when snapshot median age > 72h else latest",
+      "R3": "defer when snapshot median age > 72h"
+    },
+    "development_intervention": {
+      "R1": "3/126",
+      "R2": "5/126",
+      "R3": "12/126"
+    },
+    "reports": [
+      "intervention_count",
+      "intervention_rate",
+      "paired_mean_p95_cvar95_differences_with_block_bootstrap_95_intervals",
+      "R3_deferral_rate_and_committed_regret"
+    ],
+    "interpretation": "interval includes zero -> direction not determined (underpowered); no event-count threshold; no noninferiority margin",
+    "withdrawn": [
+      "skip age>72h (0/126)",
+      "1e-4 margin",
+      "<20 interventions non-informative"
+    ]
+  },
+  "primary_contribution": {
+    "audit": [
+      "three_time_decomposition",
+      "backend_vs_benchmark_age_misrepresentation_24h_7d",
+      "measurement_reuse_and_stragglers",
+      "integrity_states"
+    ],
+    "diagnostic": {
+      "per_snapshot": [
+        "median_benchmark_age",
+        "straggler_share",
+        "max_age"
+      ],
+      "expiry_status": {
+        "fresh": "median_age<=24h",
+        "aging": "24h<median_age<=72h",
+        "stale": "median_age>72h",
+        "flag": "contains_week_old_components"
+      },
+      "status": "descriptive_flags_not_decision_rules"
+    },
+    "reads": "timestamps, schema, availability only",
+    "implementation": {
+      "projection": "scripts/build_safe_timestamp_projection.py",
+      "audit": "scripts/run_timestamp_integrity_audit.py",
+      "module": "src/quantum_calibration_staleness/timestamp_audit.py",
+      "tests": "tests/test_timestamp_audit.py",
+      "reproduction_check": "scripts/compare_audit_outputs.py (ignores generated_at only)"
+    },
+    "schema_regimes": {
+      "main_text": "analysis_eligibility_regime",
+      "appendix": "full_telemetry_schema_regime",
+      "coarse_historical": "metric_vocabulary_regime",
+      "core_fields": [
+        "gate|cz|gate_error",
+        "gate|rzz|gate_error",
+        "qubit|-|T1",
+        "qubit|-|T2",
+        "qubit|-|readout_error"
+      ]
+    },
+    "f4_case_study": {
+      "script": "scripts/run_published_age_definition_case_study.py",
+      "module": "src/quantum_calibration_staleness/age_definition_case_study.py",
+      "external_input": "data/external/vishwakarma2026_selection_layouts.json (CC BY 4.0, timestamps+layouts only)",
+      "status": "exploratory_development_metadata"
+    }
+  },
+  "kill_gate": "stop if (1) no incremental predictive value of benchmark age in both backcast and forward windows AND (2) owner judges audit/diagnostic insufficiently distinct from close prior art; no further selector",
+  "reframing": "provisional (owner kill-gate decision pending): backend calibration timestamps understate benchmark freshness; quantification (F3) and consequences for published age definitions (F4); audit is the method"
+}

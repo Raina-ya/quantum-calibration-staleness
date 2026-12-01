@@ -1,0 +1,28 @@
+{
+  "_instructions": "Do not fill by hand. After the freeze commit exists and the tree is clean, run: python scripts/make_freeze_record.py --grant backcast_blind --external <URL> --verified-by <owner> --verified-at <date> --owner-approval \"<owner date>\". Hashes are SHA-256 of git blob bytes (git show <commit>:<path>), not working-tree bytes. The verifier cannot query the external service; verified_by attests it. Copy the generated JSON verbatim into the external registration.",
+  "commit": "<full 40-char HEAD of the freeze commit>",
+  "protocol_path": "docs/protocol_freeze_candidate.md",
+  "config_path": "config/analysis_candidate.json",
+  "frozen_files": {
+    "docs/protocol_freeze_candidate.md": "<sha256 of the file at the freeze commit>",
+    "config/analysis_candidate.json": "<sha256>",
+    "src/quantum_calibration_staleness/splits.py": "<sha256>",
+    "scripts/run_development_baselines.py": "<sha256>",
+    "scripts/run_development_sensitivity.py": "<sha256>"
+  },
+  "allowed_dirty_prefixes": [
+    "data/summaries/",
+    "data/manifests/",
+    "results/",
+    "figures/"
+  ],
+  "external_timestamp_record": "<OSF registration URL or DOI>",
+  "external_record_commit": "<same as commit>",
+  "external_record_verified_by": "<owner name>",
+  "external_record_verified_at": "<ISO date the owner checked the external record>",
+  "owner_approval": "<owner name and date>",
+  "granted_splits": [
+    "backcast_blind"
+  ],
+  "hash_basis": "sha256 of `git show <commit>:<path>` bytes"
+}

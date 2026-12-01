@@ -2,15 +2,16 @@
 
 ## Primary question
 
-When a vendor calibration snapshot mixes component measurements taken at different times, what can public history alone establish about the robustness of qubit, coupler, or layout selection?
+Route (b), provisional (`docs/decision_log.md`): how far does the backend-level timestamp of an IBM backend-properties snapshot misrepresent the benchmark freshness of the components a user relies on? The contribution is a reproducible timestamp integrity audit and a snapshot-level staleness diagnostic. Full specification: `docs/protocol_freeze_candidate.md`.
 
 ## Directly identifiable estimands
 
-1. Within-snapshot distribution of per-property evidence age.
-2. Difference between backend-level age and component-level age for a selection.
-3. Rank and winner sensitivity to age-aware uncertainty sets.
-4. Size and coverage of robust candidate sets under stated drift/error bounds.
-5. Abstention rate when no candidate is a robust winner.
+1. Three-time decomposition: request, control-calibration, and per-property measurement times.
+2. Benchmark age versus backend age, and the share of components where backend age understates benchmark age by more than 24 h or 7 days.
+3. Measurement reuse across snapshots, within-snapshot age spread, and straggler share.
+4. Snapshot-level staleness diagnostic and expiry status.
+5. Secondary (H1): incremental predictive association of benchmark age beyond backend age; no causal claim.
+6. Exploratory (H2): intervention rate and effect intervals of pre-specified freshness rules.
 
 ## Non-claims
 
