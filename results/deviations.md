@@ -100,3 +100,10 @@ DEV-001..DEV-005 were published unchanged in commit `959c24c` (`results/deviatio
 - Result: <paste: git ls-remote origin> ; <expected branch> = <full hash>
 - Impact: <e.g. tooling revision of DEV-007 public before any blind access; evidence of no blind files: <command + output>>
 ```
+
+## DEV-009 (2026-12-01T03:02:36Z) — blind-tooling fast-forward to edb951e pushed
+
+- **Recorded by / executed by:** Codex (delegated by Raina-ya).
+- **Push time:** `origin/blind-tooling@{2026-12-01T11:02:36+08:00}: update by push`.
+- **Result:** `git ls-remote origin refs/heads/blind-tooling` returned `edb951eb9195283da65ce4e7f0ed9c27851bd277 refs/heads/blind-tooling`; the push reported `959c24c..edb951e blind-tooling -> blind-tooling`.
+- **Impact:** the DEV-007 tooling revision and handoff are public before any blind access. Immediately before the push, no `backcast_blind` or `forward_blind` raw directory, schema-probe output, panel, or projection existed. The only raw-data subtree was the pre-existing `data/raw/feasibility/` development material. `main` and the frozen commit did not move.
