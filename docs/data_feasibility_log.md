@@ -24,7 +24,7 @@ Across all three local panels there are 36,960 backend-by-decision-time-by-gate-
 
 ## Development extreme-event audit
 
-The largest preliminary regret was traced to `ibm_kingston`, `cz:82,83`: the vendor-reported value moved from 0.0010726 at the 2026-04-20 decision snapshot to 0.1255205 at the next snapshot, whose contemporaneous oracle value was 0.0008348. Both directional records agree. The value is below the `1.0` unavailable sentinel, and the snapshot does not expose a per-coupler operational flag. It is retained as an extreme vendor-reported event of unknown cause; it is not by itself evidence that a selector is structurally unsafe.
+The largest preliminary regret was traced to `ibm_kingston`, `cz:82,83`: between the 2026-04-20 decision snapshot and the next one, its vendor-reported gate error rose by roughly two orders of magnitude, while the best coupler at the next snapshot stayed at an ordinary level. Both directional records agree. The value is below the `1.0` unavailable sentinel, and the snapshot does not expose a per-coupler operational flag. It is retained as an extreme vendor-reported event of unknown cause; it is not by itself evidence that a selector is structurally unsafe. (Individual vendor values were removed from public files on 2026-12-01 under Gate A option (b); they remain reproducible from local retrievals.)
 
 ## 2026-11-30 — initial read-only probe
 

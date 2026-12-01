@@ -16,3 +16,15 @@ docs/freeze_record.json
 
 # Value-free timestamp projections are rebuilt locally from the panel.
 data/interim/
+
+# Third-party extracts are linked, not republished; rebuild with scripts/fetch_vishwakarma_layouts.py
+data/external/*.json
+
+# LaTeX build artifacts (the PDF is kept)
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out

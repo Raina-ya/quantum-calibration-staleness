@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or its derived summaries, please cite it as below."
+title: "Quantum Calibration Staleness: backend calibration timestamps versus per-property benchmark freshness"
+type: software
+authors:
+  - alias: "Raina-ya"
+repository-code: "https://github.com/Raina-ya/quantum-calibration-staleness"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-01"
+keywords:
+  - quantum-computing
+  - calibration
+  - reproducible-research
+  - ibm-quantum

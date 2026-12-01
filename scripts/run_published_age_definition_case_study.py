@@ -1,11 +1,12 @@
 """Case study (F4): published backend-level calibration age vs component benchmark age.
 
 Inputs:
-  data/external/vishwakarma2026_selection_layouts.json  (timestamps + layouts only; CC BY 4.0, attributed)
+  data/external/vishwakarma2026_selection_layouts.json  (git-ignored; rebuilt by scripts/fetch_vishwakarma_layouts.py; CC BY 4.0)
   data/interim/timestamp_projection_development.csv      (value-free; fail-closed reader, development only)
 Output:
   data/summaries/case_study_published_age_definition.json
 
+    python scripts/fetch_vishwakarma_layouts.py        # third-party extract (linked, not republished)
     python scripts/build_safe_timestamp_projection.py
     python scripts/run_published_age_definition_case_study.py
 """

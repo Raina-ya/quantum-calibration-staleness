@@ -8,7 +8,7 @@ Vishwakarma (2026) defines calibration age in its released code as job start min
 
 ## Inputs
 
-- `data/external/vishwakarma2026_selection_layouts.json`: selection times, the backend `last_update_date` used, and physical qubits per circuit. Extracted from the study's released manifests and `refresh_diagnostics.csv` (commit `30d6ac6`, CC BY 4.0, attributed). Timestamps and layouts only; no scores, counts, or values.
+- `data/external/vishwakarma2026_selection_layouts.json` (git-ignored; rebuilt byte-identically by `scripts/fetch_vishwakarma_layouts.py` from the study repository at commit `30d6ac6`): selection times, the backend `last_update_date` used, and physical qubits per circuit. Extracted from the study's released manifests and `refresh_diagnostics.csv` (commit `30d6ac6`, CC BY 4.0, attributed). Timestamps and layouts only; no scores, counts, or values.
   - Primary campaign: 2026-07-26, selection time = exact `retrieved_at`.
   - Refresh campaign: 2026-08-07/08, selection time = manifest `created_at` (approximate; `retrieved_at` not published).
 - Our value-free development projection (both campaigns fall inside development, which runs to 2026-08-24). Read through the fail-closed reader using SAFE_FIELDS only.
