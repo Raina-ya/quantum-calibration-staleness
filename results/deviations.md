@@ -36,3 +36,67 @@ On a checkout without `core.autocrlf=true`, CRLF-only differences in tracked fil
 ## DEV-005 (2026-12-01T02:43:33Z) — independent verification by a delegated agent
 
 The pre-freeze F3/F4 verification and the external-record attestation were performed by Codex as a delegated verifier, not by the owner by hand. This is recorded in the freeze record and the registration.
+
+---
+
+## Field addendum to DEV-001..DEV-005 (appended 2026-12-01T02:53:46Z)
+
+DEV-001..DEV-005 were published unchanged in commit `959c24c` (`results/deviations.md` SHA-256 `813a26081900badef4b71c4c524f2fdd3f7a501d990ec1334b8ed1a01ba07d63`). Their text is not edited. The fields below complete them.
+
+| ID | Recorded at (UTC) | Recorded by | Type | Scope / impact | Evidence | Status |
+|---|---|---|---|---|---|---|
+| DEV-001 | 2026-12-01T02:43:33Z | Claude (external reviewer, executing on owner instruction) | Tooling gap in frozen package | Acquisition and blind-panel steps only; no analysis definition changed | Tooling SHA-256 listed in DEV-001; commit `959c24c` (parent `c5e9c7d`) | Superseded in part by DEV-007 (revised tooling) |
+| DEV-002 | 2026-12-01T02:43:33Z | Claude | Registration metadata discrepancy | Registration license label only; repository licenses unaffected | Codex report of 2026-12-01; OSF page not machine-readable (**待人工確認** in a browser) | Open (recorded, not correctable) |
+| DEV-003 | 2026-12-01T02:43:33Z | Claude | Provenance gap | Public retrievability of the frozen commit between registration and push | `git ls-remote` at that time showed `main` = `6829056` | Resolved by DEV-006 |
+| DEV-004 | 2026-12-01T02:43:33Z | Claude | Platform dependency of the verifier | Where blind runs may execute (Windows checkout, or `core.autocrlf=true`) | Linux default: verifier refuses (CR-only diffs; `git diff --ignore-cr-at-eol` empty); with `core.autocrlf=true`: passes | Open (mitigated by procedure) |
+| DEV-005 | 2026-12-01T02:43:33Z | Claude | Verification by delegated agent | Who performed pre-freeze verification and attestation | `docs/freeze_record.json` SHA-256 `3dc2916bab730bbba702314d14cf3f257d0fae35d9ef972f14fdd77a7e18aae1` (verified_by: Codex) | Recorded |
+
+## DEV-006 (2026-12-01T02:53:46Z) — frozen commit and tooling branch pushed
+
+- **Recorded by:** Claude (external reviewer). **Executed by:** a push from this repository (local reflog, "update by push"). The person or agent who ran it is **待人工確認**.
+- **Push time:** 2026-12-01T10:45:29+08:00 (02:45:29Z), from `git reflog show --date=iso-strict origin/main` and `origin/blind-tooling`.
+- **Result:** GitHub `main` = `c5e9c7d79bd9b2cdbdea004084e6f9771bc2ee54`; `blind-tooling` = `959c24cfbfdd685644103a581ad49b979e3e32c1`. Confirmed by `git ls-remote` at 2026-12-01T02:48:36Z.
+- **Impact:** resolves DEV-003. The frozen commit became public 8 min 51 s after the attested verification time (02:36:38Z). The tooling of DEV-001 became public before any blind access. Evidence: none of `data/manifests/backcast_schema_*`, `data/raw/*_blind`, blind panels, projections, or acquisition logs existed at 02:48Z.
+
+## DEV-007 (2026-12-01T02:53:46Z) — blind tooling revised after push, before any blind access
+
+- **Recorded by / executed by:** Claude.
+- **Correction:** the DEV-001 panel builder applied the unit rule row by row. Protocol fixed data handling #7 specifies snapshot × family eligibility ("ineligible snapshots are counted and excluded for that family"). The builder now excludes a core family in a snapshot when any of its rows has a non-development unit, and counts the snapshot.
+- **Additions:**
+  - retries with backoff;
+  - verified-cache resume and `--offline`;
+  - refusal to download backcast data without the probe output;
+  - immediate stop on the first probe hash or status mismatch (exit 3);
+  - raw-file SHA-256 checks and off-schedule rejection in the panel builder (exit 4);
+  - a readable fail-closed exit (5) when the freeze verification fails;
+  - a run log without values.
+- **Not changed:** schedules, hashing formula, estimands, analysis scripts.
+- **Scope / impact:** implementation now matches protocol #7. The DEV-001 version was never run on blind data, so no result is affected.
+- **Tests:** tooling 15/15; repository 59/59 (unittest and pytest, Linux with `core.autocrlf=true`).
+- **Revised tooling SHA-256:**
+```
+    5fdad5febafcdde09c26a0c11fccabcdaeb9bcd8c7d83eb1cc19d4771fb27393  common.py
+    06beb0faa519f3784beec28cd17be5f2c338f36c44b9cecf472023bf88d46c2b  acquire_blind_window.py
+    91799350558e61c57bfcc6cb9c607abda4c64bd543531388ba8771ca5ff0091a  build_blind_panel.py
+    9fa64b9aed025cf7b3f46149a7744ba6f0678f19f82fddfc7037c84c907cc9e1  RUNBOOK.md
+    0737c44cba9bfb5badb1e490a0f8a8ea62e7c8a5afeafedbfd1f6b6b38789ea9  tests/test_blind_tooling.py
+```
+- **Status:** to be committed as a fast-forward on `blind-tooling` (no history rewrite). Its push is recorded by a new entry using the template below.
+
+## DEV-008 (2026-12-01T02:53:46Z) — refused tool runs during verification
+
+- **Recorded by / executed by:** Claude.
+- **What happened:** while testing fail-closed behavior, two refusals were logged in `results/blind_run_log.jsonl`:
+  - `acquire_blind_window.py backcast_blind refused_probe_missing`;
+  - `build_blind_panel.py backcast_blind refused (exit 5)`.
+- **Impact:** no network request, no blind payload, no blind file created.
+
+## Template — push record (fill only from real command output; do not estimate)
+
+```
+## DEV-0NN (<UTC time of writing>) — <what was pushed>
+- Recorded by: <name/agent>. Executed by: <name/agent>.
+- Push time: <from: git reflog show --date=iso-strict origin/<branch> | head -1>
+- Result: <paste: git ls-remote origin> ; <expected branch> = <full hash>
+- Impact: <e.g. tooling revision of DEV-007 public before any blind access; evidence of no blind files: <command + output>>
+```

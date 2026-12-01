@@ -19,7 +19,16 @@ for path in (ROOT / "src", ROOT):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
-from quantum_calibration_staleness import resolve_allowed  # noqa: E402
+from quantum_calibration_staleness import git_head, resolve_allowed  # noqa: E402
+
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import uuid  # noqa: E402
+
+TOOLING_FILES = ("common.py", "acquire_blind_window.py", "build_blind_panel.py")
+EXIT_HASH_MISMATCH = 3
+EXIT_INTEGRITY = 4
+EXIT_PRECONDITION = 5
 
 BACKENDS = ("ibm_fez", "ibm_kingston", "ibm_marrakesh")
 WINDOWS = ("backcast_blind", "forward_blind")
@@ -65,3 +74,28 @@ def family_key(entity_type: str, entity: str, metric: str) -> tuple:
     if entity_type == "gate":
         return (f"gate:{entity.split(':', 1)[0]}", metric)
     return ("qubit", metric)
+
+
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_context(script: str, window: str, freeze_record: Path = FREEZE_RECORD) -> dict:
+    """Provenance for logs: no metric values."""
+    here = Path(__file__).resolve().parent
+    return {
+        "run_id": uuid.uuid4().hex,
+        "script": script,
+        "window": window,
+        "started_at": datetime.now(timezone.utc).isoformat(),
+        "git_head": git_head(ROOT),
+        "freeze_record_sha256": sha256_file(freeze_record),
+        "tooling_sha256": {name: sha256_file(here / name) for name in TOOLING_FILES},
+    }
+
+
+def append_log(record: dict, log: Path | None = None) -> None:
+    log = log or ROOT / "results" / "blind_run_log.jsonl"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, sort_keys=True) + "\n")
