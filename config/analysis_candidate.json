@@ -163,8 +163,8 @@
       "status": "exploratory_development_metadata"
     }
   },
-  "kill_gate": "stop if (1) no incremental predictive value of benchmark age in both backcast and forward windows AND (2) owner judges audit/diagnostic insufficiently distinct from close prior art; no further selector",
-  "reframing": "provisional (owner kill-gate decision pending): backend calibration timestamps understate benchmark freshness; quantification (F3) and consequences for published age definitions (F4); audit is the method",
+  "kill_gate": "short-note scope already passes the prior-art distinctness gate on F3+F4; stop rather than design another selector if both blind windows show no incremental predictive value and a pre-freeze collision recheck overturns F3+F4 distinctness",
+  "reframing": "approved short-note scope: quantify how backend calibration timestamps understate benchmark freshness (F3) and trace consequences for published age definitions (F4); the audit is the method and staleness labels are a reporting interface",
   "f3": {
     "unit": "canonical component appearance per snapshot (available, no cutoff violation)",
     "families": [

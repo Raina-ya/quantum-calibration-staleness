@@ -1,6 +1,6 @@
 # Protocol freeze candidate
 
-Status: **candidate only; not frozen, hashed, committed, or externally registered**. Direction: route (b), owner-approved 2026-11-30 as provisional, not freeze-ready. One named coupler's later-partition values were accidentally displayed; the current validation and holdout are exploratory only.
+Status: **committed candidate only; not externally frozen or registered**. Direction: route (b), approved at short technical/data-note scope on 2026-12-01. This file remains editable until the external freeze record is created. One named coupler's later-partition values were accidentally displayed; the current validation and holdout are exploratory only.
 
 ## Research question and contribution
 

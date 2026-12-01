@@ -1,6 +1,6 @@
 # Vishwakarma 2026 reading note
 
-**Evidence level:** full text plus released code/manifests inspected.
+**Evidence level:** complete 16-page open-access article read on 2026-12-01, plus released code and manifests inspected at pinned commit `30d6ac6`. Article DOI `10.1088/2058-9565/aeb8eb`; downloaded PDF SHA-256 `fa5626a4cbd80b5b691adca810658ff7beaeb00d8998a6952197298f69e19c68`.
 
 ## Contribution
 
@@ -16,11 +16,11 @@ The study prospectively compares calibration-aware QAOA configuration selection 
 
 ## Limits relevant to this project
 
-- Calibration age and execution order are confounded, so the design does not identify a causal age effect.
+- The article explicitly treats calibration age and queue history as operational provenance confounded with workload size and execution order (pp. 5 and 13), so the design does not identify a causal age effect.
 - The score uses public marginal summaries and omits coherent, contextual, and leakage effects.
 - Scope is three IBM Heron r2 processors and shallow QAOA.
-- The paper and released implementation use one backend-level `last_update_date` for a snapshot. They do not model the distinct timestamps carried by individual qubit and gate properties inside that snapshot.
+- The article does not mention `last_update_date` or analyze per-property evidence ages. The released implementation defines its age variable from one snapshot-level `actual_update_datetime`, sourced from backend `last_update_date`; individual gate and qubit benchmark timestamps are not used in that age definition. This is an implementation-level F4 claim, not a criticism of the article's hardware conclusions.
 
 ## Consequence
 
-The original project framing is not sufficiently novel. The defensible pivot is to study asynchronous evidence age inside calibration snapshots and what selection guarantees remain possible when drift and measurement noise cannot be separated from public history alone.
+The original ranking/refresh/regret framing is not sufficiently novel. The defensible short-note gap is narrower: quantify the difference between backend-level age and the per-property evidence age used by a decision, then show how that proxy enters the released implementation's age definition. The article's refresh and hardware-transfer conclusions remain out of scope.

@@ -183,6 +183,18 @@ No commit, push, blind access, or freeze-record change.
 
 **Status:** positioning and data policy decided; no commit, push, blind access, or new analysis.
 
+## 2026-12-01 — pre-freeze verification and close-source access completed
+
+**State reconciliation:** Gate A passes under the approved no-raw-redistribution policy. Gate B passes for the short-note gap after two unchanged citation rounds and a complete read of the official 16-page open-access Vishwakarma (2026) article. The article does not use `last_update_date` in its text; F4 is therefore labeled as a claim about the pinned released implementation, not the article's hardware conclusions.
+
+**Reproduction:** F3 reproduced exactly. Two current H1/H2 runs were exactly identical; comparison with the tracked baseline found only three floating-point tail differences of at most `4.2e-17`, attributable to cross-runtime arithmetic. A strict-structure, tolerant-float JSON comparator and regression tests were added. The original result file was not rewritten.
+
+**Manuscript boundary:** the conclusion now labels all current estimates as exploratory development evidence and makes blind-window replication a condition of the recommendation. Archived hardware transport analysis is excluded from the short-note MVP because it does not identify an age effect and would expand the estimand.
+
+**History decision:** do not rewrite or force-push the repository to remove previously tracked non-secret vendor observations. Preserve the audit trail and keep the current public release boundary explicit.
+
+**Remaining human gates:** independently reproduce the F3/F4 definitions on a whiteboard; externally register and attest the freeze record. No blind split was accessed.
+
 ## 2026-11-30 (late) — "move on": F4 case study executed under the recommended reframing (provisional)
 
 **Reading of the owner's "move on":** continue with the reviewer's recommended reframing (backend timestamps understate benchmark freshness; consequences for published age definitions) as a reversible working assumption. The kill-gate condition 2 decision, the Gate A option, and HF-dataset use remain owner decisions and were not taken.

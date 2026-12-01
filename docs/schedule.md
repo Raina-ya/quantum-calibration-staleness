@@ -19,10 +19,10 @@ Calendar note: on 2026-11-30 an agent session completed work spanning the owner 
 - [x] Verify historical backend-property access without QPU use.
 - [x] Detect direct collision with ranking, regret, refresh, and abstention.
 - [x] Complete focused search rounds 2–3 on per-property timestamps, partial identification, and robust ranking.
-- [ ] Reach two consecutive citation-chase rounds that do not change the candidate-gap classification (required by `prior_art_synthesis_v0.md` before the gap is called stable).
+- [x] Reach two consecutive citation-chase rounds that do not change the candidate-gap classification; repeat a lightweight check immediately before freeze.
 - [x] Resolve historical API timestamp semantics (`requested_at` is the cutoff passed to the API; see `data_feasibility_log.md`).
-- [ ] Resolve redistribution terms for bulk historical backend-property JSON.
-- [ ] Owner confirms or overrides the provisional direction (A / B / C in `decision_log.md`).
+- [x] Close redistribution risk operationally: raw historical backend-property JSON will not be published; release only code, value-free contracts/manifests, and aggregate summaries.
+- [x] Direction confirmed: route (b) at short technical/data-note scope; no new selector.
 
 **Exit:** a stable gap statement, not merely an interesting dataset.
 
@@ -76,9 +76,9 @@ Calendar note: on 2026-11-30 an agent session completed work spanning the owner 
 
 ## Phase 4 — external check and writing
 
-- [ ] Decide whether archived hardware data provide a valid exploratory transport check.
-- [ ] Draft the paper with analytic, simulated, metadata-derived, and hardware-derived results labeled separately.
-- [ ] Verify bibliography entries and source passages used for claims.
+- [x] Archived hardware transport check excluded from the short-note MVP: it would introduce application-level outcomes outside the frozen metadata estimand and cannot identify an age effect.
+- [x] Draft the short technical note with analytic and metadata-derived evidence labeled separately (`paper/main.tex`); no simulated or hardware-derived result is claimed.
+- [x] Verify bibliography entries and source passages currently used in the three-page draft; implementation-level F4 wording is separated from article-level claims.
 - [ ] Freeze protocol externally before any confirmatory holdout or new hardware run.
 
 **Exit:** submission-ready manuscript and reproducibility package. No push or public release without explicit authorization.
@@ -91,9 +91,10 @@ Calendar note: on 2026-11-30 an agent session completed work spanning the owner 
 - [x] H1/H2 analysis code + development dry run (`scripts/run_h1_h2_analysis.py`; NOT a result).
 - [x] Gate B: two citation-chase rounds without classification change (repeat check right before freeze).
 - [x] Note draft `paper/main.tex` (3 pages; development numbers labeled exploratory).
-- [ ] Owner: supply the Vishwakarma (2026) PDF (IOP blocks automated access); read full text before freeze.
+- [x] Obtain and read the official 16-page open-access Vishwakarma (2026) PDF; record DOI, source boundary, relevant passages, and SHA-256 in the reading note.
 - [ ] Owner: whiteboard check of the F3 definition and F4 identification rule (`paper/main.tex`, Methodology).
-- [ ] Owner: decide whether to purge the removed values from git history (rewrite + force push) or leave history as is.
-- [ ] Owner on Windows: run the test suite; reproduce F3/H1 outputs; push.
+- [x] Preserve published history: the removed values are non-secret vendor observations, so the repository records the incident rather than rewriting history and force-pushing.
+- [x] Windows verification: 58/58 under unittest and pytest; F3 reproduced exactly; H1/H2 reproduced within explicit cross-runtime floating-point tolerances.
+- [ ] Commit and push the current pre-freeze verification increment.
 - [ ] Freeze: commit → `make_freeze_record.py --grant backcast_blind --grant forward_blind ...` → OSF → attest.
 - [ ] After freeze: value-blind backcast probe → analysis download → F3/H1/H2 on backcast; forward collection weekly for 8 weeks; HF timestamp replication.

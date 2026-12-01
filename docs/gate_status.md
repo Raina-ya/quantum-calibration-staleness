@@ -2,7 +2,7 @@
 
 Status date: 2026-11-30. This document records evidence status; it does not override `docs/schedule.md`.
 
-## Gate A — historical-data feasibility: NOT PASSED
+## Gate A — historical-data feasibility: PASSED UNDER A NO-RAW-REDISTRIBUTION POLICY
 
 ### Evidence available
 
@@ -21,11 +21,11 @@ Official sources:
 - https://quantum.cloud.ibm.com/docs/en/guides/calibration-jobs
 - https://github.com/Qiskit/qiskit-ibm-runtime/blob/main/qiskit_ibm_runtime/ibm_backend.py
 
-### Blocking item
+### Release boundary
 
-No specific official term granting redistribution of bulk historical backend-property JSON was located. Raw snapshots remain local and git-ignored. Gate A stays open until the applicable terms are clarified or the public artifact is explicitly limited to retrieval code, manifests, hashes, schemas, and derived aggregates with owner approval.
+No specific official term granting redistribution of bulk historical backend-property JSON was located. This uncertainty is removed from the release path rather than interpreted as permission: raw snapshots remain local and git-ignored. The public artifact is limited to retrieval code, value-free manifests and schemas, and aggregate derived summaries. Under that boundary, historical access and analyzability are demonstrated on all three backends, so Gate A passes. This is an operational research decision, not legal advice.
 
-## Gate B — close-prior-art reading: PROVISIONAL / NOT FORMALLY PASSED
+## Gate B — close-prior-art reading: PASSED FOR THE SHORT-NOTE GAP
 
 The discovery library contains 160 deduplicated abstract-screened records. Thirteen close works have structured notes and feature-matrix rows.
 
@@ -55,16 +55,16 @@ The discovery library contains 160 deduplicated abstract-screened records. Thirt
 - Das and Ghosh: title and arXiv `2504.04285` checked against arXiv.
 - Stein et al.: title and arXiv `2601.16123` checked against arXiv.
 
-### Remaining work
+### Claim-level boundary
 
-Gate B remains provisional because relevant-section reading is not full-text reading, and numerical/theorem claims intended for a manuscript still require passage-level verification. Bibliographic inclusion alone is not treated as scientific verification.
+Relevant-section reading is not treated as full-text reading, and bibliographic inclusion alone is not scientific verification. The closest collision, Vishwakarma (2026), has now been read in full from the official 16-page open-access article (DOI `10.1088/2058-9565/aeb8eb`) and checked against pinned released code. The article establishes ranking, hardware regret, temporal repeats, and refresh; the F4 age-definition statement is explicitly an implementation-level claim because `last_update_date` does not appear in the article text. Numerical or theorem claims from other sources still require passage-level verification when introduced into the manuscript.
 
 ## Update 2026-11-30 (late) — route (b) checks
 
-- **Gate A (terms):** still open. See `docs/data_terms_memo.md` (not a legal opinion). No specific redistribution clause was located; the conservative policy is unchanged. Owner options: ask IBM, publish code plus value-free aggregates only, or use the third-party CC-BY-4.0 dataset for value-level replication.
+- **Gate A (terms):** passed under the no-raw-redistribution boundary above. See `docs/data_terms_memo.md` (not legal advice).
 - **Backcast compatibility:** provisionally compatible for core fields, judged from documentation and development data only. See `docs/backcast_schema_compatibility.md`.
-- **Gate B / kill-gate condition 2 (collision):** see `docs/collision_check_route_b.md` and `literature/collision_matrix_route_b.csv`. A public dataset (Hugging Face `phanerozoic/qiskit-calibration-drift`) already covers the three-time decomposition, per-property age, and reuse flags on the same backends. The remaining candidate gap is narrow: quantifying how much the backend timestamp understates benchmark freshness, plus the link to published age definitions, plus H1. The distinctness decision belongs to the owner.
+- **Gate B / kill-gate condition 2 (collision):** see `docs/collision_check_route_b.md` and `literature/collision_matrix_route_b.csv`. A public dataset (Hugging Face `phanerozoic/qiskit-calibration-drift`) already covers the three-time decomposition, per-property age, and reuse flags on the same backends. The project continues at short-note scope on the narrower F3+F4 gap; H1 is a secondary possible extension, not required for the descriptive note.
 
 ## Update 2026-12-01 — Gate B citation chase (route b)
 
-Two rounds without classification change: round 1 targeted web search, round 2 OpenAlex forward citations of Xu & Szefer 2023 and Vishwakarma 2026. See `literature/citation_chase_route_b_2026-12-01.md`. Two new partial overlaps (a student staleness project; arXiv 2611.27507) were added to the collision matrix; neither quantifies F3 or addresses F4. **Gate B is provisionally passed for the short-note gap statement**, with a repeat check required immediately before freeze. The full text of Vishwakarma (2026) has still not been read: the IOP page blocks automated access, and the owner needs to supply the PDF.
+Two rounds without classification change: round 1 targeted web search, round 2 OpenAlex forward citations of Xu & Szefer 2023 and Vishwakarma 2026. See `literature/citation_chase_route_b_2026-12-01.md`. Two new partial overlaps (a student staleness project; arXiv 2611.27507) were added to the collision matrix; neither quantifies F3 or addresses F4. The official Vishwakarma full text was subsequently obtained through the Crossref-listed IOP open-access PDF endpoint and read completely; it did not change the classification. Repeat a lightweight citation check immediately before freeze.

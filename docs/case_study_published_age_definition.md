@@ -50,5 +50,5 @@ Reading:
 
 - This compares two **age definitions**. It does not evaluate the study's conclusions, which concern refresh benefit and score–hardware agreement; whether those conclusions would change is out of scope and would require the study's full snapshots.
 - Coupler set is an approximation (all hardware couplers within the selected qubits).
-- Weekly retrieval limits identification. A denser per-property timestamp source (for example the third-party CC BY 4.0 dataset; owner decision pending) would make most bounded cases exact. Timestamps-only use is compatible with the blindness rules.
+- Weekly retrieval limits identification. The third-party CC BY 4.0 dataset can make more bounded cases exact, but its overlapping timestamps are primary metadata outcomes. It is therefore reserved for the pre-specified post-freeze external replication.
 - Development data are exploratory; confirmation uses blind windows after freeze.
