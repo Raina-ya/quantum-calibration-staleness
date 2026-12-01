@@ -1,0 +1,60 @@
+{
+  "purpose": "external timestamp anchor for backcast_blind outputs before any forward_blind data exists; contents are hashes only",
+  "created_at": "2026-12-01T03:14:32+00:00",
+  "frozen_commit": "c5e9c7d79bd9b2cdbdea004084e6f9771bc2ee54",
+  "hash_basis": "sha256 of working-tree bytes on the owner's checkout as read by the agent",
+  "files": {
+    "data/manifests/backcast_schema_ibm_fez.json": {
+      "sha256": "fbac242ffcf39b39203de02472fcccfe2cd10336c7f9a948746bb513e8cb230d",
+      "bytes": 21177
+    },
+    "data/manifests/backcast_schema_ibm_kingston.json": {
+      "sha256": "425cbc14a6d21af718712895e707b75693a8e87c729f88b7a68db39e9a8f57fb",
+      "bytes": 21710
+    },
+    "data/manifests/backcast_schema_ibm_marrakesh.json": {
+      "sha256": "c7ab2d6fb6931611284ba26c9d197dc3b3a226425aaacc4efd1eafc0c7d1de7e",
+      "bytes": 21183
+    },
+    "data/raw/backcast_blind/ibm_fez/manifest.json": {
+      "sha256": "0333538e6f4613f4ed9923714c4ac0c119918b8afaf29c2796b4cbf9ec2544fa",
+      "bytes": 10343
+    },
+    "data/raw/backcast_blind/ibm_kingston/manifest.json": {
+      "sha256": "7d6417b2c154e608f8ac56323ad59e5301743a173d0837d08403b372bafb2bbd",
+      "bytes": 10453
+    },
+    "data/raw/backcast_blind/ibm_marrakesh/manifest.json": {
+      "sha256": "15f6c28231d4f166f998ca64e873ac6b1d013cc4fb51cc200caf7c16c974b7ef",
+      "bytes": 10475
+    },
+    "data/processed/property_event_panel_backcast_blind.csv": {
+      "sha256": "c6192abbdf190d3ba28225ff348715071fc032f4266e2d00e104d0ac6aa206ed",
+      "bytes": 63579065
+    },
+    "data/interim/timestamp_projection_backcast_blind.csv": {
+      "sha256": "ba383f92b7963fbf469cacb7531a0bc82c165ca850051d1a77a9dd2f33b5cd60",
+      "bytes": 51928436
+    },
+    "data/summaries/blind_panel_audit_backcast_blind.json": {
+      "sha256": "271007dcb2ddf3e37495712863fb792eca556eb166966ba879cd088d543285a8",
+      "bytes": 2016
+    },
+    "data/summaries/timestamp_integrity_audit_backcast_blind.json": {
+      "sha256": "1dff13d777de63a0e8415c3ea478c3a9b8b219ccc5e044502251fe2c4d7a99e6",
+      "bytes": 763620
+    },
+    "data/summaries/f3_tables_backcast_blind.json": {
+      "sha256": "4aeee5e9913b563e886d431b0b9e51e36b5fc2a2595dd3a0d5e4c2a8918d3cf4",
+      "bytes": 19603
+    },
+    "data/summaries/h1_h2_backcast_blind.json": {
+      "sha256": "e10f010889d86a94a67093879232324e7009dd255611cafa5255e86c4601a30a",
+      "bytes": 5270
+    },
+    "results/blind_run_log.jsonl": {
+      "sha256": "9718c2b63a6d2052045843821d3859af5d7ec472e67b576d63fbc08cc56f8cfb",
+      "bytes": 5375
+    }
+  }
+}

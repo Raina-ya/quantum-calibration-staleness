@@ -107,3 +107,29 @@ DEV-001..DEV-005 were published unchanged in commit `959c24c` (`results/deviatio
 - **Push time:** `origin/blind-tooling@{2026-12-01T11:02:36+08:00}: update by push`.
 - **Result:** `git ls-remote origin refs/heads/blind-tooling` returned `edb951eb9195283da65ce4e7f0ed9c27851bd277 refs/heads/blind-tooling`; the push reported `959c24c..edb951e blind-tooling -> blind-tooling`.
 - **Impact:** the DEV-007 tooling revision and handoff are public before any blind access. Immediately before the push, no `backcast_blind` or `forward_blind` raw directory, schema-probe output, panel, or projection existed. The only raw-data subtree was the pre-existing `data/raw/feasibility/` development material. `main` and the frozen commit did not move.
+
+## DEV-010 (2026-12-01T03:09:46Z) — OSF approval and license metadata manually confirmed
+
+- **Recorded by / verified by:** Codex (delegated by Raina-ya), using the owner-authenticated OSF page.
+- **Evidence:** `https://osf.io/u8e4d/overview` displayed `Public registration`, the registered title, frozen commit `c5e9c7d79bd9b2cdbdea004084e6f9771bc2ee54`, and the attached archive `quantum-calibration-staleness_OSF_freeze_c5e9c7d.zip`. The local archive SHA-256 was independently rechecked as `5900C1A58189AB7814B123D38414D4030CCFBD44706E882DA79E8825D5581E65`.
+- **License finding:** the immutable registration metadata displays `CC0 1.0 Universal`; the registration text separately states CC BY 4.0 for documentation and MIT for code. This confirms DEV-002; no correction to the immutable record was attempted.
+- **Impact:** external approval was confirmed before the first value-blind schema probe and before any blind payload acquisition.
+
+## DEV-011 (2026-12-01T03:15:03Z) — backcast_blind executed; outputs hash-anchored before any forward data exists
+
+- **Recorded by:** Claude (external reviewer). **Executed by:** owner checkout (reported by the owner 2026-12-01). Verification below is by Claude from files and logs.
+- **Sequence (results/blind_run_log.jsonl; every entry git_head `c5e9c7d7`, freeze-record SHA-256 `3dc2916bab73…`):**
+  - `blind-tooling` `edb951e` (DEV-007 tooling) pushed 03:02:36Z (reflog);
+  - value-blind probes `probed_at` 03:05:06Z / 03:05:42Z / 03:06:15Z (fez / kingston / marrakesh);
+  - downloads completed 03:06:24Z / 03:06:58Z / 03:07:36Z;
+  - panel built 03:08:10Z.
+
+  Tooling hashes logged by every completed run equal the files at `5b82d8a`, i.e. the tooling was public before blind access.
+- **Acquisition:** 66/66 probe records ok; 66/66 snapshots downloaded from the API (0 cache, 0 missing, 0 error); 66/66 `probe_match=true`. Unit eligibility: all five core families eligible in all 66 backend-snapshots (`blind_panel_audit_backcast_blind.json`).
+- **Analyses:** frozen scripts `run_timestamp_integrity_audit.py`, `run_f3_tables.py`, `run_h1_h2_analysis.py` (status `frozen_analysis_output`, 126 decisions).
+- **Departure from the (non-frozen) runbook:** the runbook said to commit `results/` after both windows. To give backcast outputs an external timestamp before forward data exists, a hash-only anchor is committed now on `blind-tooling`: `results/backcast_anchor.json` (SHA-256 `6dc9a97b9090c561d151a4a114906d2a896ed002c8e794cc6863ea4964017e35`). It covers the probe manifests, download manifests, panel, projection, the four summaries, and the run log. The outputs themselves are still committed after the forward window. `main` does not move.
+- **Interpretation notes for reporting (not changes to any rule):**
+  - **Readout error:** 4.55% of backcast appearances exceed 24 h of understatement (development: 0%). The development statement "never more than 24 h" must not be generalized.
+  - **R1 mean-regret difference:** the 95% interval upper bound is −0.000002, effectively at zero, and the CVaR95 difference (−0.01535) is much larger in magnitude than the mean. This suggests the mean effect is concentrated in a few tail decisions. Per protocol, H2 is exploratory: report it as an exploratory observation in this window only. Any decomposition (e.g. leave-one-decision-out) would be post hoc and must be labeled as such in a separate DEV entry before it is run.
+  - **H1 in backcast:** no incremental predictive value; both partial-association intervals include 0. Kill-gate condition 1 is evaluated only after the forward window.
+- **Impact:** none on frozen definitions; adds external timestamping.
