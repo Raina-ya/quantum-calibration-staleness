@@ -38,6 +38,30 @@ For each snapshot and metric family, the diagnostic reports:
 
 The 72 h boundary is the development p90 of coupler evidence ages (72.00498 h, identical for directional rows and canonical couplers; ages only). The 24 h and 7-day boundaries are conventional reporting labels. These are descriptive flags, not decision rules or validated risk thresholds.
 
+## Primary estimands of the note: F3 and F4
+
+### F3 — understatement of benchmark age by the backend timestamp
+
+- **Unit:** one canonical component appearance per retrieved snapshot (two-qubit couplers undirected), available and without a cutoff-order violation.
+- **Families:** `cz` gate_error, `rzz` gate_error, readout_error, T1, T2; reported per backend.
+- **Quantity:** understatement `u = last_update_date − measured_at` (equivalently benchmark age − backend age).
+- **Estimands:** median `u`; shares of appearances with `u > 24 h`, `u > 72 h`, `u > 168 h`.
+- **Uncertainty:** 95% percentile intervals from a circular block bootstrap over each backend's weekly snapshots (4-week blocks, 2000 replicates, seed 20261130). Snapshots are resampled whole, keeping within-snapshot dependence.
+- **Evidence:**
+  - development is exploratory;
+  - `backcast_blind` and `forward_blind` are the confirmatory windows, each reported separately and never pooled with development;
+  - agreement is described, and disagreement is not resolved post hoc.
+- **Script:** `scripts/run_f3_tables.py` (value-free projection only).
+
+### F4 — consequence for a published calibration-age definition
+
+- Exploratory case study on Vishwakarma (2026) layouts (`docs/case_study_published_age_definition.md`). The study's selection dates lie in our development period, so no confirmatory claim is made from our own weekly data.
+- **Pre-specified post-freeze external replication:** using the third-party Hugging Face dataset's timestamp fields only (`calibrated_time`, `snapshot_update_time`), which are 30-minute snapshots:
+  - recompute the F4 table, turning bounded cases exact where its timestamps allow;
+  - recompute the F3 shares for the same backends and families over the dataset's full date range.
+
+  Its values are not used. Nothing from it is inspected before freeze.
+
 ## Secondary: H1 — incremental predictive signal, no causal claim
 
 Unit: one latest-value decision per backend × gate × weekly cutoff. In development, couplers within a snapshot are measured almost simultaneously (within-snapshot age IQR ≤ 1 h in every snapshot, typically seconds; about 1.4–3.6% stragglers), so the selected coupler's benchmark age mostly carries snapshot-level staleness.
@@ -101,6 +125,12 @@ The 2026-12-01 collision decision passes condition 2 only at short-note scope. I
 4. Gate error at least one denotes unavailable hardware and is not treated as a continuous observation.
 5. Equal directional `cz`/`rzz` records are one undirected coupler. The older of their measurement times is used. Unequal directional values cause a hard failure.
 6. Repeated appearances of the same property event across retrieved snapshots are not counted as independent measurements.
+7. **Unit eligibility (pre-specified for blind windows):** a snapshot is analysis-eligible for a family only if that family is present and its unit equals the development unit:
+   - `us` for T1 and T2;
+   - empty for readout_error and for cz/rzz gate_error.
+
+   Only the unit field is read for this check, before any outcome. Ineligible snapshots are counted and excluded for that family.
+8. **Analysis eligibility regime:** blind-window snapshots lacking any core field are excluded from analyses that need that field. The exclusion is fixed from schema alone.
 
 ## Partitions
 
@@ -109,7 +139,7 @@ The current 35 weekly decision snapshots per backend are ordered chronologically
 Confirmatory evidence comes from two blind windows read only through the fail-closed reader after an external freeze record exists:
 
 1. `backcast_blind`: weekly requests for 2025-11-03 to 2026-03-30 (not retrieved by this project as of 2026-11-30). No access before freeze; schema compatibility is judged pre-freeze from IBM documentation and development snapshots only. The post-freeze value-blind schema probe runs first, then the analysis download, whose payload hashes must match the probe.
-2. `forward_blind`: weekly requests after the freeze date.
+2. `forward_blind`: 8 weekly requests after the freeze date, at the same weekday and clock time as the panel (Monday 07:33:42 UTC), collected with the retrieval script and manifest.
 
 ## Supporting analyses
 
@@ -127,4 +157,5 @@ Confirmatory evidence comes from two blind windows read only through the fail-cl
 - commit the freeze candidate without generated outcome files;
 - run `python scripts/make_freeze_record.py --grant backcast_blind ...` (git-blob SHA-256); fill attestation fields only after the external record shows the commit;
 - copy the generated record verbatim into the external registration;
-- confirm `read_panel_rows` is the only outcome path for blind splits.
+- confirm `read_panel_rows` is the only outcome path for blind splits;
+- `scripts/run_f3_tables.py`, `scripts/run_h1_h2_analysis.py`, and `scripts/fetch_vishwakarma_layouts.py` are committed and listed among the frozen files.

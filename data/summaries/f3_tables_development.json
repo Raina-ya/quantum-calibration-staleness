@@ -1,0 +1,759 @@
+{
+  "status": "metadata_derived_F3_tables_exploratory_development",
+  "generated_at": "2026-12-01T01:58:39.298745+00:00",
+  "input_scope": {
+    "splits": [
+      "development"
+    ],
+    "projection": "data/interim/timestamp_projection_development.csv",
+    "projection_sha256": "214f515b1d62328d5b2d4ac1f3c461c1586b98ed27d26f79618396204fe2c5c5"
+  },
+  "safe_fields_used": [
+    "backend",
+    "decision_time",
+    "backend_calibration_time",
+    "entity_type",
+    "entity",
+    "metric",
+    "measured_at",
+    "split",
+    "available",
+    "availability_source"
+  ],
+  "definition": "u = last_update_date - measured_at (hours); canonical available appearances without cutoff violation",
+  "thresholds_h": [
+    24.0,
+    72.0,
+    168.0
+  ],
+  "uncertainty": {
+    "method": "circular block bootstrap over weekly snapshots per backend",
+    "block_weeks": 4,
+    "replicates": 2000,
+    "seed": 20261130,
+    "interval": "95% percentile"
+  },
+  "interpretation_boundary": "Describes vendor timestamp bookkeeping only: how much older the per-property benchmark evidence is than the backend-level timestamp suggests. Not a measure of device health or performance. Development results are exploratory; confirmatory estimates come from blind windows after freeze.",
+  "rows": [
+    {
+      "backend": "ibm_fez",
+      "family": "cz|gate_error",
+      "snapshots": 21,
+      "appearances": 3589,
+      "median_u_h": 9.527777777777779,
+      "share_u_gt_24h": 0.060183895235441626,
+      "share_u_gt_72h": 0.051267762607968795,
+      "share_u_gt_168h": 0.0022290331568682086,
+      "interval_95": {
+        "median_u_h": [
+          5.692222222222222,
+          12.3675
+        ],
+        "share_u_gt_24h": [
+          0.008632692843219159,
+          0.1550943813175485
+        ],
+        "share_u_gt_72h": [
+          0.002506265664160401,
+          0.1471582162640453
+        ],
+        "share_u_gt_168h": [
+          0.0011142061281337048,
+          0.003345413994981879
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 107,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_kingston",
+      "family": "cz|gate_error",
+      "snapshots": 21,
+      "appearances": 3591,
+      "median_u_h": 20.81138888888889,
+      "share_u_gt_24h": 0.26427179058758005,
+      "share_u_gt_72h": 0.06042884990253411,
+      "share_u_gt_168h": 0.004455583402951824,
+      "interval_95": {
+        "median_u_h": [
+          9.481388888888889,
+          24.241944444444446
+        ],
+        "share_u_gt_24h": [
+          0.07164031789009224,
+          0.5359220102213065
+        ],
+        "share_u_gt_72h": [
+          0.012007819044959508,
+          0.15284119720410436
+        ],
+        "share_u_gt_168h": [
+          0.002502780867630701,
+          0.006399688471782312
+        ]
+      },
+      "excluded": {
+        "ibm_kingston": {
+          "unavailable": 105,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_marrakesh",
+      "family": "cz|gate_error",
+      "snapshots": 21,
+      "appearances": 3540,
+      "median_u_h": 16.756944444444443,
+      "share_u_gt_24h": 0.12768361581920903,
+      "share_u_gt_72h": 0.01384180790960452,
+      "share_u_gt_168h": 0.002542372881355932,
+      "interval_95": {
+        "median_u_h": [
+          14.932326388888889,
+          17.7275
+        ],
+        "share_u_gt_24h": [
+          0.03543307086614173,
+          0.22219155895210238
+        ],
+        "share_u_gt_72h": [
+          0.008764489680520215,
+          0.01918776531351858
+        ],
+        "share_u_gt_168h": [
+          0.0019712756969867645,
+          0.003385049365303244
+        ]
+      },
+      "excluded": {
+        "ibm_marrakesh": {
+          "unavailable": 156,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_fez",
+      "family": "qubit|T1",
+      "snapshots": 21,
+      "appearances": 3275,
+      "median_u_h": 10.099166666666667,
+      "share_u_gt_24h": 0.1297709923664122,
+      "share_u_gt_72h": 0.009770992366412214,
+      "share_u_gt_168h": 0.00732824427480916,
+      "interval_95": {
+        "median_u_h": [
+          7.798739583333333,
+          16.794451388888888
+        ],
+        "share_u_gt_24h": [
+          0.040903540903540904,
+          0.22144166157605374
+        ],
+        "share_u_gt_72h": [
+          0.006715506715506716,
+          0.01282442748091603
+        ],
+        "share_u_gt_168h": [
+          0.004578754578754579,
+          0.00977696303085854
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_kingston",
+      "family": "qubit|T1",
+      "snapshots": 21,
+      "appearances": 3255,
+      "median_u_h": 6.351944444444444,
+      "share_u_gt_24h": 0.12380952380952381,
+      "share_u_gt_72h": 0.05314900153609831,
+      "share_u_gt_168h": 0.0039938556067588326,
+      "interval_95": {
+        "median_u_h": [
+          2.301388888888889,
+          11.857222222222223
+        ],
+        "share_u_gt_24h": [
+          0.034408602150537634,
+          0.21598310291858674
+        ],
+        "share_u_gt_72h": [
+          0.003686635944700461,
+          0.14870199692780334
+        ],
+        "share_u_gt_168h": [
+          0.001228878648233487,
+          0.007073732718893967
+        ]
+      },
+      "excluded": {
+        "ibm_kingston": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_marrakesh",
+      "family": "qubit|T1",
+      "snapshots": 21,
+      "appearances": 3276,
+      "median_u_h": 8.679166666666667,
+      "share_u_gt_24h": 0.11843711843711843,
+      "share_u_gt_72h": 0.016788766788766788,
+      "share_u_gt_168h": 0.010683760683760684,
+      "interval_95": {
+        "median_u_h": [
+          4.708888888888889,
+          16.3525
+        ],
+        "share_u_gt_24h": [
+          0.07020757020757021,
+          0.20177045177045178
+        ],
+        "share_u_gt_72h": [
+          0.01282051282051282,
+          0.020451770451770452
+        ],
+        "share_u_gt_168h": [
+          0.008547008547008548,
+          0.013431013431013432
+        ]
+      },
+      "excluded": {
+        "ibm_marrakesh": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_fez",
+      "family": "qubit|T2",
+      "snapshots": 21,
+      "appearances": 3260,
+      "median_u_h": 10.097777777777777,
+      "share_u_gt_24h": 0.10245398773006135,
+      "share_u_gt_72h": 0.003067484662576687,
+      "share_u_gt_168h": 0.0018404907975460123,
+      "interval_95": {
+        "median_u_h": [
+          6.612777777777778,
+          16.78361111111111
+        ],
+        "share_u_gt_24h": [
+          0.007057379564283523,
+          0.19871012315527034
+        ],
+        "share_u_gt_72h": [
+          0.0012281240405280934,
+          0.005509641873278237
+        ],
+        "share_u_gt_168h": [
+          0.0003071253071253071,
+          0.003676470588235294
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_kingston",
+      "family": "qubit|T2",
+      "snapshots": 21,
+      "appearances": 3255,
+      "median_u_h": 6.339722222222222,
+      "share_u_gt_24h": 0.10875576036866359,
+      "share_u_gt_72h": 0.05714285714285714,
+      "share_u_gt_168h": 0.009216589861751152,
+      "interval_95": {
+        "median_u_h": [
+          2.560277777777778,
+          11.848895833333332
+        ],
+        "share_u_gt_24h": [
+          0.014746543778801843,
+          0.20337941628264208
+        ],
+        "share_u_gt_72h": [
+          0.008294930875576038,
+          0.1523809523809524
+        ],
+        "share_u_gt_168h": [
+          0.006758832565284178,
+          0.011981566820276499
+        ]
+      },
+      "excluded": {
+        "ibm_kingston": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_marrakesh",
+      "family": "qubit|T2",
+      "snapshots": 21,
+      "appearances": 3276,
+      "median_u_h": 5.408333333333333,
+      "share_u_gt_24h": 0.07997557997557997,
+      "share_u_gt_72h": 0.025335775335775336,
+      "share_u_gt_168h": 0.024114774114774116,
+      "interval_95": {
+        "median_u_h": [
+          4.645135416666666,
+          16.209444444444443
+        ],
+        "share_u_gt_24h": [
+          0.03205128205128205,
+          0.17246642246642246
+        ],
+        "share_u_gt_72h": [
+          0.023809523809523808,
+          0.026556776556776556
+        ],
+        "share_u_gt_168h": [
+          0.021672771672771672,
+          0.02564102564102564
+        ]
+      },
+      "excluded": {
+        "ibm_marrakesh": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_fez",
+      "family": "qubit|readout_error",
+      "snapshots": 21,
+      "appearances": 3276,
+      "median_u_h": 2.546388888888889,
+      "share_u_gt_24h": 0.0,
+      "share_u_gt_72h": 0.0,
+      "share_u_gt_168h": 0.0,
+      "interval_95": {
+        "median_u_h": [
+          1.7947222222222223,
+          2.9252777777777776
+        ],
+        "share_u_gt_24h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_72h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_168h": [
+          0.0,
+          0.0
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_kingston",
+      "family": "qubit|readout_error",
+      "snapshots": 21,
+      "appearances": 3276,
+      "median_u_h": 2.520277777777778,
+      "share_u_gt_24h": 0.0,
+      "share_u_gt_72h": 0.0,
+      "share_u_gt_168h": 0.0,
+      "interval_95": {
+        "median_u_h": [
+          1.8455555555555556,
+          3.8227777777777776
+        ],
+        "share_u_gt_24h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_72h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_168h": [
+          0.0,
+          0.0
+        ]
+      },
+      "excluded": {
+        "ibm_kingston": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_marrakesh",
+      "family": "qubit|readout_error",
+      "snapshots": 21,
+      "appearances": 3276,
+      "median_u_h": 2.874722222222222,
+      "share_u_gt_24h": 0.0,
+      "share_u_gt_72h": 0.0,
+      "share_u_gt_168h": 0.0,
+      "interval_95": {
+        "median_u_h": [
+          1.9836111111111112,
+          3.325
+        ],
+        "share_u_gt_24h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_72h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_168h": [
+          0.0,
+          0.0
+        ]
+      },
+      "excluded": {
+        "ibm_marrakesh": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_fez",
+      "family": "rzz|gate_error",
+      "snapshots": 21,
+      "appearances": 3528,
+      "median_u_h": 9.695,
+      "share_u_gt_24h": 0.1564625850340136,
+      "share_u_gt_72h": 0.10204081632653061,
+      "share_u_gt_168h": 0.002834467120181406,
+      "interval_95": {
+        "median_u_h": [
+          5.143055555555556,
+          16.26888888888889
+        ],
+        "share_u_gt_24h": [
+          0.059990181997574665,
+          0.2518450723740328
+        ],
+        "share_u_gt_72h": [
+          0.007092098040043675,
+          0.19687511081560283
+        ],
+        "share_u_gt_168h": [
+          0.001419244961680386,
+          0.004513462848334804
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 168,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_kingston",
+      "family": "rzz|gate_error",
+      "snapshots": 21,
+      "appearances": 3534,
+      "median_u_h": 16.81388888888889,
+      "share_u_gt_24h": 0.1610073571024335,
+      "share_u_gt_72h": 0.05574419920769666,
+      "share_u_gt_168h": 0.004244482173174873,
+      "interval_95": {
+        "median_u_h": [
+          10.620277777777778,
+          20.39778472222222
+        ],
+        "share_u_gt_24h": [
+          0.019539660056657224,
+          0.3137305156983664
+        ],
+        "share_u_gt_72h": [
+          0.007078092609433335,
+          0.15007167540239355
+        ],
+        "share_u_gt_168h": [
+          0.0025380710659898475,
+          0.006002997215322352
+        ]
+      },
+      "excluded": {
+        "ibm_kingston": {
+          "unavailable": 162,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "ibm_marrakesh",
+      "family": "rzz|gate_error",
+      "snapshots": 21,
+      "appearances": 3464,
+      "median_u_h": 16.775555555555556,
+      "share_u_gt_24h": 0.12326789838337182,
+      "share_u_gt_72h": 0.058602771362586605,
+      "share_u_gt_168h": 0.0043302540415704385,
+      "interval_95": {
+        "median_u_h": [
+          14.341111111111111,
+          22.189722222222223
+        ],
+        "share_u_gt_24h": [
+          0.027915503514722804,
+          0.22135647743160697
+        ],
+        "share_u_gt_72h": [
+          0.008371824480369515,
+          0.15251471037396916
+        ],
+        "share_u_gt_168h": [
+          0.0031755196304849883,
+          0.00548502804974261
+        ]
+      },
+      "excluded": {
+        "ibm_marrakesh": {
+          "unavailable": 232,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "all_backends",
+      "family": "cz|gate_error",
+      "snapshots": 63,
+      "appearances": 10720,
+      "median_u_h": 15.055277777777778,
+      "share_u_gt_24h": 0.15083955223880596,
+      "share_u_gt_72h": 0.04197761194029851,
+      "share_u_gt_168h": 0.003078358208955224,
+      "interval_95": {
+        "median_u_h": [
+          10.465,
+          17.711944444444445
+        ],
+        "share_u_gt_24h": [
+          0.07227280077301657,
+          0.24697762707126933
+        ],
+        "share_u_gt_72h": [
+          0.009977480808825906,
+          0.08916309480098074
+        ],
+        "share_u_gt_168h": [
+          0.002328825503926388,
+          0.003916832591369044
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 107,
+          "cutoff_violation": 0
+        },
+        "ibm_kingston": {
+          "unavailable": 105,
+          "cutoff_violation": 0
+        },
+        "ibm_marrakesh": {
+          "unavailable": 156,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "all_backends",
+      "family": "qubit|T1",
+      "snapshots": 63,
+      "appearances": 9806,
+      "median_u_h": 9.461388888888889,
+      "share_u_gt_24h": 0.12400571078931266,
+      "share_u_gt_72h": 0.026514378951662247,
+      "share_u_gt_168h": 0.007342443401998776,
+      "interval_95": {
+        "median_u_h": [
+          6.170277777777778,
+          11.855277777777777
+        ],
+        "share_u_gt_24h": [
+          0.07821741790740364,
+          0.1812546375559643
+        ],
+        "share_u_gt_72h": [
+          0.009280032633081787,
+          0.05873954721599021
+        ],
+        "share_u_gt_168h": [
+          0.005711357188196551,
+          0.00887302396736359
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        },
+        "ibm_kingston": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        },
+        "ibm_marrakesh": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "all_backends",
+      "family": "qubit|T2",
+      "snapshots": 63,
+      "appearances": 9791,
+      "median_u_h": 9.164444444444445,
+      "share_u_gt_24h": 0.09702788274946379,
+      "share_u_gt_72h": 0.02849555714431621,
+      "share_u_gt_168h": 0.011745480543356144,
+      "interval_95": {
+        "median_u_h": [
+          5.4061111111111115,
+          11.675833333333333
+        ],
+        "share_u_gt_24h": [
+          0.049340467413580315,
+          0.15894364274537645
+        ],
+        "share_u_gt_72h": [
+          0.01205185361389645,
+          0.060055459439396476
+        ],
+        "share_u_gt_168h": [
+          0.01032086654404251,
+          0.012969771241830066
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        },
+        "ibm_kingston": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        },
+        "ibm_marrakesh": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "all_backends",
+      "family": "qubit|readout_error",
+      "snapshots": 63,
+      "appearances": 9828,
+      "median_u_h": 2.546388888888889,
+      "share_u_gt_24h": 0.0,
+      "share_u_gt_72h": 0.0,
+      "share_u_gt_168h": 0.0,
+      "interval_95": {
+        "median_u_h": [
+          2.1930555555555555,
+          2.9520833333333334
+        ],
+        "share_u_gt_24h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_72h": [
+          0.0,
+          0.0
+        ],
+        "share_u_gt_168h": [
+          0.0,
+          0.0
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        },
+        "ibm_kingston": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        },
+        "ibm_marrakesh": {
+          "unavailable": 0,
+          "cutoff_violation": 0
+        }
+      }
+    },
+    {
+      "backend": "all_backends",
+      "family": "rzz|gate_error",
+      "snapshots": 63,
+      "appearances": 10526,
+      "median_u_h": 15.734166666666667,
+      "share_u_gt_24h": 0.14706441193235797,
+      "share_u_gt_72h": 0.07220216606498195,
+      "share_u_gt_168h": 0.0038001140034201026,
+      "interval_95": {
+        "median_u_h": [
+          12.427222222222222,
+          19.811951388888893
+        ],
+        "share_u_gt_24h": [
+          0.08048322721657322,
+          0.22359280326312697
+        ],
+        "share_u_gt_72h": [
+          0.024752479397071404,
+          0.1330317126497301
+        ],
+        "share_u_gt_168h": [
+          0.0029428307716879445,
+          0.004745656542022729
+        ]
+      },
+      "excluded": {
+        "ibm_fez": {
+          "unavailable": 168,
+          "cutoff_violation": 0
+        },
+        "ibm_kingston": {
+          "unavailable": 162,
+          "cutoff_violation": 0
+        },
+        "ibm_marrakesh": {
+          "unavailable": 232,
+          "cutoff_violation": 0
+        }
+      }
+    }
+  ]
+}

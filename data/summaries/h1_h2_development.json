@@ -1,0 +1,175 @@
+{
+  "status": "development_pipeline_dry_run_NOT_A_RESULT",
+  "generated_at": "2026-12-01T02:00:18.875525+00:00",
+  "input_scope": {
+    "splits": [
+      "development"
+    ],
+    "panel": "property_event_panel.csv"
+  },
+  "decision_unit": "latest-value coupler selection per backend x gate (cz, rzz) x weekly cutoff",
+  "decisions": 120,
+  "decisions_with_next_new_measurement": 120,
+  "decisions_with_next_snapshot_regret": 120,
+  "bootstrap": {
+    "method": "backend-week circular block bootstrap",
+    "block_weeks": 4,
+    "replicates": 2000
+  },
+  "h1": {
+    "spearman_benchmark_age_vs_raw_change": {
+      "estimate": -0.03483709273182958,
+      "interval_95": [
+        -0.18156377117737926,
+        0.14199235612167813
+      ],
+      "valid_replicates": 2000
+    },
+    "spearman_benchmark_age_vs_regret": {
+      "estimate": -0.0893758213501094,
+      "interval_95": [
+        -0.2154943296108533,
+        0.0663341993005365
+      ],
+      "valid_replicates": 2000
+    },
+    "spearman_backend_age_vs_raw_change": {
+      "estimate": -0.021052631578947382,
+      "interval_95": [
+        -0.16355110069031292,
+        0.16831261874337436
+      ],
+      "valid_replicates": 2000
+    },
+    "spearman_backend_age_vs_regret": {
+      "estimate": 0.012379169317644175,
+      "interval_95": [
+        -0.13080803689857315,
+        0.16955483000045324
+      ],
+      "valid_replicates": 2000
+    },
+    "partial_benchmark_age_vs_regret_given_backend_age": {
+      "estimate": -0.08900710102332633,
+      "interval_95": [
+        -0.23182684475057302,
+        0.10010986091201546
+      ],
+      "valid_replicates": 2000
+    },
+    "partial_benchmark_age_vs_raw_change_given_backend_age_and_interval": {
+      "estimate": -0.04314482701517098,
+      "interval_95": [
+        -0.22013985279754572,
+        0.1459871849237291
+      ],
+      "valid_replicates": 2000
+    },
+    "spearman_benchmark_age_vs_change_per_h": {
+      "estimate": -0.2127819548872181,
+      "interval_95": [
+        -0.35321478964043945,
+        -0.03568051574464924
+      ],
+      "valid_replicates": 2000
+    }
+  },
+  "h1_definition": "Stratum (backend x gate) Spearman / partial Spearman, combined by stratum size. Incremental predictive value = partial association of benchmark age given backend age with 95% interval excluding zero. No causal claim.",
+  "h2": {
+    "decisions": 120,
+    "interventions": {
+      "r1": {
+        "count": 3,
+        "rate": 0.025
+      },
+      "r2": {
+        "count": 5,
+        "rate": 0.041666666666666664
+      },
+      "r3": {
+        "count": 11,
+        "rate": 0.09166666666666666
+      }
+    },
+    "r1": {
+      "mean": {
+        "difference_vs_latest": 9.096963709006472e-06,
+        "interval_95": [
+          0.0,
+          2.282979201612969e-05
+        ],
+        "reading": "direction not determined (underpowered)"
+      },
+      "p95": {
+        "difference_vs_latest": 0.0,
+        "interval_95": [
+          0.0,
+          0.00014144452593362056
+        ],
+        "reading": "direction not determined (underpowered)"
+      },
+      "cvar95": {
+        "difference_vs_latest": 0.0,
+        "interval_95": [
+          0.0,
+          2.876808831413932e-05
+        ],
+        "reading": "direction not determined (underpowered)"
+      }
+    },
+    "r2": {
+      "mean": {
+        "difference_vs_latest": 2.5205525219208985e-06,
+        "interval_95": [
+          -8.20925496191242e-06,
+          1.4854652435551024e-05
+        ],
+        "reading": "direction not determined (underpowered)"
+      },
+      "p95": {
+        "difference_vs_latest": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "reading": "direction not determined (underpowered)"
+      },
+      "cvar95": {
+        "difference_vs_latest": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "reading": "direction not determined (underpowered)"
+      }
+    },
+    "r3": {
+      "mean": {
+        "difference_vs_latest": 6.732826529211354e-06,
+        "interval_95": [
+          -1.9090206437041017e-05,
+          2.9019398217608043e-05
+        ],
+        "reading": "direction not determined (underpowered)"
+      },
+      "p95": {
+        "difference_vs_latest": -1.4242715691927628e-05,
+        "interval_95": [
+          -0.0003904250707320034,
+          0.00027401994315190816
+        ],
+        "reading": "direction not determined (underpowered)"
+      },
+      "cvar95": {
+        "difference_vs_latest": -6.507084512200056e-05,
+        "interval_95": [
+          -0.00034714409945123904,
+          0.0001887573210632076
+        ],
+        "reading": "direction not determined (underpowered)"
+      }
+    }
+  },
+  "h2_definition": "R1 straggler exclusion; R2 rolling-4 when snapshot median age > 72 h; R3 defer when > 72 h. Exploratory; no success criterion.",
+  "interpretation_boundary": "Outcomes are vendor-reported gate errors at the next snapshot, not latent error or application fidelity. Development dry run: validates the pipeline only; must not be cited as evidence."
+}

@@ -38,6 +38,12 @@ DEFAULT_FROZEN = (
     "scripts/run_development_baselines.py",
     "scripts/run_development_sensitivity.py",
     "scripts/probe_backcast_schema.py",
+    "scripts/run_f3_tables.py",
+    "scripts/run_h1_h2_analysis.py",
+    "scripts/fetch_vishwakarma_layouts.py",
+    "src/quantum_calibration_staleness/f3_tables.py",
+    "src/quantum_calibration_staleness/h1_h2.py",
+    "src/quantum_calibration_staleness/timestamp_audit.py",
 )
 DEFAULT_ALLOWED_DIRTY = ["data/summaries/", "data/manifests/", "results/", "figures/"]
 

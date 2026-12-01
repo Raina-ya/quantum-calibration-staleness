@@ -23,7 +23,7 @@
   ],
   "primary_predictive_comparator": "latest_reported_value",
   "interpretation_boundary": "Outcomes are vendor-reported gate error, not latent error or application fidelity. Candidate sets are sensitivity outputs. Existing validation and holdout partitions are exploratory after a documented local contamination incident; confirmation uses blind backcast and forward windows.",
-  "direction": "route_b_timestamp_integrity_audit_and_snapshot_staleness_diagnostic_provisional_not_freeze_ready",
+  "direction": "route_b_short_note_F3_F4_audit_as_method_provisional_not_freeze_ready",
   "sensitivity_model": {
     "half_width": "e + d * evidence_age_hours",
     "e_grid": [
@@ -60,7 +60,9 @@
     },
     "forward_blind": {
       "start": "after_external_freeze",
-      "cadence": "weekly"
+      "cadence": "weekly",
+      "snapshots": 8,
+      "schedule": "Monday 07:33:42 UTC weekly after freeze"
     }
   },
   "split_access": "quantum_calibration_staleness.read_panel_rows; development only unless docs/freeze_record.json grants a split",
@@ -157,10 +159,52 @@
     "f4_case_study": {
       "script": "scripts/run_published_age_definition_case_study.py",
       "module": "src/quantum_calibration_staleness/age_definition_case_study.py",
-      "external_input": "data/external/vishwakarma2026_selection_layouts.json (CC BY 4.0, timestamps+layouts only)",
+      "external_input": "data/external/vishwakarma2026_selection_layouts.json (git-ignored; rebuilt by scripts/fetch_vishwakarma_layouts.py at commit 30d6ac6)",
       "status": "exploratory_development_metadata"
     }
   },
   "kill_gate": "stop if (1) no incremental predictive value of benchmark age in both backcast and forward windows AND (2) owner judges audit/diagnostic insufficiently distinct from close prior art; no further selector",
-  "reframing": "provisional (owner kill-gate decision pending): backend calibration timestamps understate benchmark freshness; quantification (F3) and consequences for published age definitions (F4); audit is the method"
+  "reframing": "provisional (owner kill-gate decision pending): backend calibration timestamps understate benchmark freshness; quantification (F3) and consequences for published age definitions (F4); audit is the method",
+  "f3": {
+    "unit": "canonical component appearance per snapshot (available, no cutoff violation)",
+    "families": [
+      "cz|gate_error",
+      "rzz|gate_error",
+      "qubit|readout_error",
+      "qubit|T1",
+      "qubit|T2"
+    ],
+    "quantity": "u = last_update_date - measured_at (hours)",
+    "estimands": [
+      "median_u",
+      "share_u_gt_24h",
+      "share_u_gt_72h",
+      "share_u_gt_168h"
+    ],
+    "uncertainty": {
+      "method": "circular block bootstrap over weekly snapshots per backend",
+      "block_weeks": 4,
+      "replicates": 2000,
+      "seed": 20261130,
+      "interval": "95% percentile"
+    },
+    "script": "scripts/run_f3_tables.py"
+  },
+  "unit_eligibility": {
+    "T1": "us",
+    "T2": "us",
+    "readout_error": "",
+    "cz|gate_error": "",
+    "rzz|gate_error": ""
+  },
+  "external_replication_post_freeze": {
+    "source": "Hugging Face phanerozoic/qiskit-calibration-drift (CC BY 4.0)",
+    "fields": [
+      "calibrated_time",
+      "snapshot_update_time",
+      "observed_time"
+    ],
+    "values_used": false,
+    "pre_freeze_access": "none"
+  }
 }
