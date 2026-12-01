@@ -133,3 +133,10 @@ DEV-001..DEV-005 were published unchanged in commit `959c24c` (`results/deviatio
   - **R1 mean-regret difference:** the 95% interval upper bound is −0.000002, effectively at zero, and the CVaR95 difference (−0.01535) is much larger in magnitude than the mean. This suggests the mean effect is concentrated in a few tail decisions. Per protocol, H2 is exploratory: report it as an exploratory observation in this window only. Any decomposition (e.g. leave-one-decision-out) would be post hoc and must be labeled as such in a separate DEV entry before it is run.
   - **H1 in backcast:** no incremental predictive value; both partial-association intervals include 0. Kill-gate condition 1 is evaluated only after the forward window.
 - **Impact:** none on frozen definitions; adds external timestamping.
+
+## DEV-012 (2026-12-01T03:17:50Z) — backcast hash anchor pushed before forward acquisition
+
+- **Recorded by / executed by:** Codex (delegated by Raina-ya).
+- **Push time:** `origin/blind-tooling@{2026-12-01T11:17:41+08:00}: update by push`.
+- **Result:** `git ls-remote origin refs/heads/blind-tooling` returned `344fc8d543cfd047156e9e9197faf35a5f2ae9f6 refs/heads/blind-tooling`; the push reported `38cc224..344fc8d blind-tooling -> blind-tooling`.
+- **Impact:** `results/backcast_anchor.json`, DEV-010, and DEV-011 are externally timestamped while the underlying backcast outputs remain uncommitted until the forward window is complete. Immediately after the push, no file matching `forward_blind` existed under `data/raw`, `data/manifests`, `data/processed`, `data/interim`, or `data/summaries`. `main` remained at frozen commit `c5e9c7d79bd9b2cdbdea004084e6f9771bc2ee54`.
