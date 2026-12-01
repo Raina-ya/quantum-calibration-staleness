@@ -97,4 +97,5 @@ Calendar note: on 2026-11-30 an agent session completed work spanning the owner 
 - [x] Windows verification: 58/58 under unittest and pytest; F3 reproduced exactly; H1/H2 reproduced within explicit cross-runtime floating-point tolerances.
 - [ ] Commit and push the current pre-freeze verification increment.
 - [ ] Freeze: commit → `make_freeze_record.py --grant backcast_blind --grant forward_blind ...` → OSF → attest.
+- [x] Prepare the exact OSF title, description, release boundary, file list, and delegated-attestation wording (`docs/osf_registration_packet.md`).
 - [ ] After freeze: value-blind backcast probe → analysis download → F3/H1/H2 on backcast; forward collection weekly for 8 weeks; HF timestamp replication.
