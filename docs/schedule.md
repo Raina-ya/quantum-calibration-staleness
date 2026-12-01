@@ -82,3 +82,18 @@ Calendar note: on 2026-11-30 an agent session completed work spanning the owner 
 - [ ] Freeze protocol externally before any confirmatory holdout or new hardware run.
 
 **Exit:** submission-ready manuscript and reproducibility package. No push or public release without explicit authorization.
+
+## Progress 2026-12-01 (short-note scope; delegated decision)
+
+- [x] Release cleanup: individual vendor values removed from public files (still in git history of `e628e22`; purge is an owner decision); third-party extract replaced by `scripts/fetch_vishwakarma_layouts.py`; LICENSE, LICENSE-docs, CITATION.cff added.
+- [x] Protocol: F3/F4 estimands, unit-eligibility rule, 8-week forward window, post-freeze HF timestamp replication pre-specified.
+- [x] F3 tables with block-bootstrap intervals (`scripts/run_f3_tables.py`; development, exploratory).
+- [x] H1/H2 analysis code + development dry run (`scripts/run_h1_h2_analysis.py`; NOT a result).
+- [x] Gate B: two citation-chase rounds without classification change (repeat check right before freeze).
+- [x] Note draft `paper/main.tex` (3 pages; development numbers labeled exploratory).
+- [ ] Owner: supply the Vishwakarma (2026) PDF (IOP blocks automated access); read full text before freeze.
+- [ ] Owner: whiteboard check of the F3 definition and F4 identification rule (`paper/main.tex`, Methodology).
+- [ ] Owner: decide whether to purge the removed values from git history (rewrite + force push) or leave history as is.
+- [ ] Owner on Windows: run the test suite; reproduce F3/H1 outputs; push.
+- [ ] Freeze: commit → `make_freeze_record.py --grant backcast_blind --grant forward_blind ...` → OSF → attest.
+- [ ] After freeze: value-blind backcast probe → analysis download → F3/H1/H2 on backcast; forward collection weekly for 8 weeks; HF timestamp replication.

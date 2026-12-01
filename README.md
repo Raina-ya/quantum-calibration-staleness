@@ -16,6 +16,9 @@ The current 35-week panel is exploratory; one coupler's later-partition values w
 
 ## Current deliverables
 
+- `paper/main.tex`: draft technical/data note (development numbers exploratory; blind-window results pending).
+- `scripts/run_f3_tables.py`, `scripts/run_published_age_definition_case_study.py`, `scripts/run_h1_h2_analysis.py`: F3 tables, F4 case study, H1/H2 (development dry run).
+
 - `docs/protocol.md`: evidence levels and stop rules.
 - `docs/protocol_freeze_candidate.md`: current research question, hypotheses, and fixed data rules (not yet frozen).
 - `docs/decision_log.md`: direction changes, incidents, and owner-review status.
@@ -40,4 +43,4 @@ python -m pytest
 
 ## License
 
-Code is intended for release under the MIT License. Original prose and figures are intended for CC BY 4.0 unless otherwise noted. Third-party data retain their original terms. License files will be added before public release.
+Code: MIT (`LICENSE`). Original prose and figures: CC BY 4.0 (`LICENSE-docs.md`). Third-party data keep their own terms; vendor metadata is not relicensed, and raw retrievals are not distributed (`docs/data_terms_memo.md`). Citation metadata: `CITATION.cff`.

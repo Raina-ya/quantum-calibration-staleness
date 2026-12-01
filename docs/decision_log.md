@@ -199,3 +199,15 @@ No commit, push, blind access, or freeze-record change.
 **Implication:** F4 now has concrete, reproducible support at the level of age definitions. It does not bear on the study's refresh conclusions.
 
 No commit, push, blind access, or freeze-record change.
+
+## 2026-12-01 — owner: "start, don't ask, keep going"; execution under the delegated 2026-12-01 decision
+
+The owner instructed the reviewer to proceed without asking. The reviewer first wrote provisional readings of D1–D4, then found the earlier delegated owner decision of 2026-12-01 ("continue as a short technical/data note") already in the log. That decision governs. The readings were corrected to match it:
+
+- **D1:** short technical/data note scope (F3 + F4). Full-paper scope only under the upgrade rule (reproducible incremental H1 signal in both blind windows under the frozen analysis). H1 analysis code is therefore implemented before freeze. H2 stays exploratory.
+- **D2 / release policy:** no raw IBM payloads and no individual vendor-reported component values in public files. The three individual values of the `cz:82,83` event were removed from `development_baselines.json`, its generator, and `data_feasibility_log.md`. **They remain in git history (commit `e628e22`, already pushed).** Purging history needs a rewrite and force push and is left to the owner.
+- **Third-party data are linked, not republished:** `data/external/vishwakarma2026_selection_layouts.json` (committed in `e628e22`) is removed from version control and replaced by `scripts/fetch_vishwakarma_layouts.py`, which re-extracts it from the study's repository at the pinned commit `30d6ac6`. The local file stays (git-ignored) so results reproduce.
+- **D3 / HF dataset:** per the delegated decision, nothing from it is inspected before freeze; after freeze it is used only as a pre-specified timestamp replication. The planned pre-freeze HF densification of F4 was dropped.
+- **D4:** forward window = 8 weekly snapshots after freeze (reviewer reading; owner may change before freeze).
+
+Housekeeping: added `LICENSE` (MIT), `LICENSE-docs.md` (CC BY 4.0 with exceptions), and `CITATION.cff`. The README had promised these before public release, but the repository was already public.
