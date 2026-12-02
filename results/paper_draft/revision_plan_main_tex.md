@@ -6,6 +6,12 @@ that only the forward numbers remain to fill in. Line numbers refer to `main.tex
 
 Wording rules: `../literature_supplement/f3_wording_constraints_draft.md`.
 
+## 0. Figure
+
+`figures/f3_by_window.pdf` (script `make_f3_window_figure.py`, reads frozen summary JSONs only;
+adds the forward bars automatically once `f3_tables_forward_blind.json` exists). Candidate to replace
+or sit next to Table 1.
+
 ## 1. Abstract (line 21)
 
 Replace the development-only numbers and the readout sentence:
@@ -39,7 +45,18 @@ intervals are wide (block bootstrap over 22 weeks), so state the difference desc
 
 Replace "Blind-window estimates: \pending." with a backcast sentence and a forward sentence, e.g.
 "In the backcast window the pooled CZ median was 16.4 h [13.2, 18.7] and the share above 24 h 24% [14, 36]; forward: …".
-Re-check that the "within-snapshot IQR ≤ 1 h" statement holds in each blind window (from the audit summaries) before keeping it.
+**Checked 2026-12-02 (backcast audit summary): the development statement does not hold in backcast.**
+The within-snapshot age IQR is ≤ 1 h in 324 of 330 backcast snapshot × family groups; all 6 exceptions
+are ibm_kingston, in snapshots labelled "stale" or "aging" by the frozen audit:
+RZZ on 2026-01-12 (IQR 49.6 h, snapshot median age 159.9 h), 2026-02-23 (8.3 h), 2026-03-02 (16.5 h),
+2026-03-16 (21.0 h); T1 on 2026-03-02 (65.6 h); T2 on 2026-03-02 (131.1 h, 74 stragglers).
+Readout and CZ stay ≤ 0.03 h in every snapshot. Straggler shares (> 24 h above the snapshot median),
+development → backcast: CZ 2.77% → 4.10%, RZZ 2.42% → 5.92%, T1 4.70% → 4.65%, T2 1.92% → 2.63%, readout 0% → 0%.
+Replace the sentence with: "Within a snapshot, components are usually benchmarked in batches (age IQR ≤ 1 h
+in every development snapshot and in 324 of 330 backcast snapshot-family groups; the exceptions are
+stale ibm_kingston snapshots)." Same check for forward before submission.
+Consequence for H1 wording: the protocol's remark that the selected coupler's age "mostly carries
+snapshot-level staleness" is a development observation; keep it attributed to development.
 
 ## 4. F4 paragraph (line 89)
 
@@ -53,7 +70,7 @@ Re-check that the "within-snapshot IQR ≤ 1 h" statement holds in each blind wi
 Line 27 already says exposing the timestamps is not new; keep it. Add the difference sentences for
 Dasgupta & Humble (2021), Ravi et al. (2022), Kurniawan et al. (2024) and Wilson et al. (2020) from
 the wording-constraints draft. Bib entries to add: those four, QC-MM (Huenchuleo et al. 2026),
-and Huo et al. (ICCAD 2025) only if used for H1.
+and Huo et al. (ICCAD 2025) only if used for H1. Drafted entries (compile cleanly with bibtex): `additional_references.bib`; note Smith et al. is now HOST 2023, not only arXiv.
 
 ## 6. H1 / H2 paragraphs
 
