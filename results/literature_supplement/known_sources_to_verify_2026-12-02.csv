@@ -5,7 +5,7 @@ DOI:10.1109/ICCAD66269.2025.11240918,"Huo, Wei, Kverne, Akewar, Bhimani, Patel 2
 arXiv:2207.08205,Calibration-Aware Transpilation for Variational Quantum Optimization (QCE 2022),verified; already in library
 arXiv:2611.27507,Luiz et al. 2026 - Classical simulability and hardware diagnostics for QAOA on geographic coverage benchmarks,verified; NOT relevant to F3/F4 - drop
 arXiv:2605.11860,Deng 2026 - Runtime Calibration as State-Trajectory Feedback Control in Quantum-Classical Workflows,metadata verified (arXiv html)
-arXiv:2211.07880,Smith et al. 2022 - Fast Fingerprinting of Cloud-based NISQ Quantum Computers,metadata verified (arXiv abs); full text 待人工確認
+arXiv:2211.07880,Smith et al. 2022 - Fast Fingerprinting of Cloud-based NISQ Quantum Computers,"metadata verified; full text checked 2026-12-02 (Sec. V.B: 24 h sampling, daily record = one cycle; no timestamps)"
 hf:phanerozoic/qiskit-calibration-drift,HF phanerozoic/qiskit-calibration-drift (collector CharlesCNorton/qiskit-calibration-drift @ e0c33b6),verified: cannot reproduce registered F3 exactly; event-weighted sensitivity analysis only (DEV-013)
 github:RealAradhyaGupta/staleness-project,staleness project repo,verified: no archived raw data; cannot reproduce F3 as artifact (source_verification s.3)
 web:IBM Quantum calibration jobs guide,IBM Quantum docs - View backend details,"verified: field semantics only, not a dataset (source_verification s.3)"

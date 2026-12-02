@@ -64,3 +64,20 @@ would confirm.
 
 Cross-references: `source_verification_2026-12-02.md` (closed checks), `../deviations.md` DEV-013
 (HF estimand mismatch). Frozen files untouched.
+
+## Round 3: remaining full-text checks (2026-12-02, afternoon)
+
+| Source | Level | Per-property date / last_update_date | Calibration age | Risk for F3 | Note for the paper |
+|---|---|---|---|---|---|
+| Huo et al., ICCAD 2025 (arXiv 2507.01195v2) | full_text_skim | Neither mentioned; transpiler used "the latest calibration data", retrieval not described. 6 IBM Eagle r3 backends, ~1 month, 4,958 circuits | Indirect: execution time-of-day binned relative to a roughly daily calibration (~12 am EST) | Low | Another "roughly daily calibration" assumption. For H1 framing: frequently used qubits show larger KLD max/spread (Spearman +0.72/+0.79; +0.45/+0.47 under random mapping); authors call it load-imbalance bias and only hypothesise that O3 "may overfit to transient characteristics"; they do not test whether reported errors predict observed fidelity and do not use selection-bias / winner's-curse framing. Cite only as related evidence, not as a test of select-the-best optimism. |
+| Smith et al. 2022 (arXiv 2211.07880) | full_text_skim | Neither mentioned; historical data sampled every 24 h | No; cites IBM as typically calibrated once per 24 h; treats each daily record as one calibration cycle | Low | Example of the daily-record-as-one-cycle convention that F3 qualifies. |
+| Dasgupta, PhD dissertation 2024 (arXiv 2404.19082), all 337k chars | full_text_skim | No `last_update_date`; no per-property cal_time analysis; Sec. 4.1.2 mentions "the date and time of the device calibration" | Qualitative: Sec. 7.1 says estimated noise parameters quickly become outdated; own intra-day measurements show non-stationarity within 30 min | Low-to-medium (same lineage as Dasgupta & Humble 2021) | Supports the motivation (staleness matters) without quantifying the timestamp gap. |
+| Liu et al., IEEE TQE 4 (2023) | abstract + journal page | Not applicable | No | Low | Calibration operations (in-demand recalibration while online); background only. Full text not needed. |
+| Das & Ghosh, ISVLSI 2025 (arXiv 2505.06165; W4413755271) | abstract + record | Uses 12 days of ibm_kyiv daily calibration data; timestamps not discussed | No | Low | Background on day-to-day variation. |
+| Time-aware active calibration (W7225388738) | abstract | Calibration-side per-parameter drift model; not published metadata | Implicit (mean time between recalibrations) | Low | Background. |
+
+**Round 3 verdict:** no new high-risk collision. Every source that touches calibration timing either
+assumes roughly daily calibration (Ravi 2022, Smith 2022, Huo 2025), treats a daily record as one
+calibration (Dasgupta & Humble 2021, Smith 2022), or measures staleness at snapshot or job level
+(Wilson 2020, Ravi 2022). None computes `last_update_date` minus per-property measurement time.
+All items previously marked 待人工確認 for full text are now closed.

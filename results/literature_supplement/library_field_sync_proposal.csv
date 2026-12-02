@@ -1,0 +1,5 @@
+key,title,current_reading_level,proposed_reading_level,current_bibliography_verified,proposed_bibliography_verified,evidence
+tannu2018case,A Case for Variability-Aware Policies for NISQ-Era Quantum Computers,abstract,reading_note,no,no,reading_notes/tannu2018.md
+andrews2019inference,Inference on Winners,abstract,abstract,no,yes,verified_references.bib:andrews2024winners
+nation2023suppressing,Suppressing Quantum Circuit Errors Due to System Variability,abstract,reading_note,no,no,reading_notes/nation2023.md
+kurniawan2024calibration,On the Use of Calibration Data in Error-Aware Compilation Techniques for NISQ De,abstract,reading_note,no,no,reading_notes/kurniawan2024.md

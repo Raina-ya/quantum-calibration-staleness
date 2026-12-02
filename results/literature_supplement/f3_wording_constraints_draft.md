@@ -78,8 +78,18 @@ the publication time.
 
 Banned near HF results: "replicate", "replication", "independent confirmation", "reproduces".
 
-## 5. Open items that could still change this section
+## 5. Supporting sentence on the "daily calibration" convention (round 3)
 
-- Full text not yet read: Smith et al. 2211.07880; Liu et al. TQE 2023; rest of Dasgupta 2404.19082;
-  W4413755271; W7225388738. All scored low risk from abstracts.
-- Huo et al. (ICCAD 2025): read full text before any H1 sentence cites it.
+> Analyses of IBM calibration histories commonly treat a daily record as one calibration cycle or
+> assume roughly daily calibration (e.g. Smith et al. 2022; Ravi et al. 2022; Huo et al. 2025).
+> F3 shows that, within one published snapshot, properties can be substantially older than the
+> backend-level update time.
+
+Do not cite Huo et al. as evidence for select-the-best optimism: they report load-imbalance effects
+and only hypothesise overfitting to transient characteristics; they do not test whether reported
+errors predict observed fidelity.
+
+## 6. Open items
+
+None for the collision check (rounds 1-3 closed). Re-run a lightweight search immediately before
+submission (new 2026-2027 preprints).

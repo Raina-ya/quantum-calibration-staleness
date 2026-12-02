@@ -35,3 +35,10 @@ Merge into `literature/` only after the forward window (2027-01-25) is analysed.
 - `collision_check_2026-12-02.md`: round 2 section added; rows 8 and 12 updated with closed checks.
 - `known_sources_to_verify_2026-12-02.csv`: all 10 sources now resolved (see source_verification).
 - `f3_wording_constraints_draft.md`: draft wording limits for F3/F4, including DEV-013 template for HF.
+
+## Update 2026-12-02 (late afternoon)
+- Round 3 full-text checks closed every open item (collision_check, "Round 3"); no high-risk collision.
+- `library_field_sync_proposal.csv`: 4 library rows whose reading level / bibliography status is out of date.
+- `merge_into_library.py`: dry run by default; `--apply` refused until forward analyses exist.
+  Plan: 160 → about 204 rows (18 already read/verified but absent from library.csv, e.g. Vishwakarma,
+  Xu & Szefer, Ravi, Dasgupta & Humble; plus 26 screened candidates), before DOI dedupe.
