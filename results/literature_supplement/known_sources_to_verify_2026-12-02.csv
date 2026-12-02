@@ -1,0 +1,11 @@
+identifier,label,status
+arXiv:2203.13121,"Ravi, Smith, Gokhale, Chong 2022 - Quantum Computing in the Cloud: Analyzing job and machine characteristics",metadata verified; full text checked 2026-12-02 (Sec. V-D Calibration Crossovers; Sec. III-B queue times)
+arXiv:2105.09472,Dasgupta & Humble 2021 - Stability of noisy quantum computing devices,metadata verified; Appendix A p.7 field names PDF-verified (source_verification s.1)
+DOI:10.1109/ICCAD66269.2025.11240918,"Huo, Wei, Kverne, Akewar, Bhimani, Patel 2025 - Revisiting Noise-adaptive Transpilation in Quantum Computing: How Much Impact Does it Have?","ICCAD 2025 venue verified from IEEE Xplore, official program, and arXiv v2 PDF; pages 1-9"
+arXiv:2207.08205,Calibration-Aware Transpilation for Variational Quantum Optimization (QCE 2022),verified; already in library
+arXiv:2611.27507,Luiz et al. 2026 - Classical simulability and hardware diagnostics for QAOA on geographic coverage benchmarks,verified; NOT relevant to F3/F4 - drop
+arXiv:2605.11860,Deng 2026 - Runtime Calibration as State-Trajectory Feedback Control in Quantum-Classical Workflows,metadata verified (arXiv html)
+arXiv:2211.07880,Smith et al. 2022 - Fast Fingerprinting of Cloud-based NISQ Quantum Computers,metadata verified (arXiv abs); full text 待人工確認
+hf:phanerozoic/qiskit-calibration-drift,HF phanerozoic/qiskit-calibration-drift (collector CharlesCNorton/qiskit-calibration-drift @ e0c33b6),verified: cannot reproduce registered F3 exactly; event-weighted sensitivity analysis only (DEV-013)
+github:RealAradhyaGupta/staleness-project,staleness project repo,verified: no archived raw data; cannot reproduce F3 as artifact (source_verification s.3)
+web:IBM Quantum calibration jobs guide,IBM Quantum docs - View backend details,"verified: field semantics only, not a dataset (source_verification s.3)"

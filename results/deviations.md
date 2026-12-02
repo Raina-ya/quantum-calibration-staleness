@@ -140,3 +140,25 @@ DEV-001..DEV-005 were published unchanged in commit `959c24c` (`results/deviatio
 - **Push time:** `origin/blind-tooling@{2026-12-01T11:17:41+08:00}: update by push`.
 - **Result:** `git ls-remote origin refs/heads/blind-tooling` returned `344fc8d543cfd047156e9e9197faf35a5f2ae9f6 refs/heads/blind-tooling`; the push reported `38cc224..344fc8d blind-tooling -> blind-tooling`.
 - **Impact:** `results/backcast_anchor.json`, DEV-010, and DEV-011 are externally timestamped while the underlying backcast outputs remain uncommitted until the forward window is complete. Immediately after the push, no file matching `forward_blind` existed under `data/raw`, `data/manifests`, `data/processed`, `data/interim`, or `data/summaries`. `main` remained at frozen commit `c5e9c7d79bd9b2cdbdea004084e6f9771bc2ee54`.
+
+## DEV-013 (2026-12-02T03:37:23Z) - HF source cannot reproduce the registered F3 unit exactly
+
+- **Recorded by / verified by:** Codex (delegated by Raina-ya), before running any HF replication analysis.
+- **Finding:** the frozen protocol describes the Hugging Face `phanerozoic/qiskit-calibration-drift` source as 30-minute snapshots and pre-specifies recomputation of F3 shares. Inspection of collector commit `e0c33b6483afb00b1e5d06ad4238cd3bb5842022` shows that rows are deduplicated by `(backend, property, qubit_a, qubit_b, calibrated_time)`. Unchanged measurements are not retained as repeated component appearances at every poll.
+- **Impact:** the source can support an event-weighted comparison of `snapshot_update_time - calibrated_time`, but it cannot independently reconstruct the registered snapshot-appearance-weighted F3 estimand. The frozen protocol is not edited. Any later HF result must be labeled an external sensitivity analysis with this estimand mismatch, not an exact replication. No HF values were read and no HF analysis was run for this verification.
+- **Evidence:** `results/literature_supplement/source_verification_2026-12-02.md`; collector `README.md` and `poll.py` at the commit above.
+
+## DEV-014 (2026-12-02T05:07:08Z) - HF sensitivity tooling written before any HF data is read
+
+- **Recorded by:** Claude (delegated by Raina-ya). No HF file was downloaded or read; the agent's shells cannot reach huggingface.co, so fetching and running are owner steps.
+- **What was written (results/hf_sensitivity/, outside the frozen tree):** `fetch_hf_dataset.py` (pins a dataset commit, writes a SHA-256 manifest to `data/manifests/`; raw parquet stays in git-ignored `data/raw/`), `hf_sensitivity.py`, `run_hf_sensitivity.py`, 11 synthetic tests (all pass, including a value-column trap).
+- **Implementation choices fixed now, before data (not changes to frozen definitions):**
+  - Columns read: backend, property_family, property, qubit_a, qubit_b, observed_time, calibrated_time, snapshot_update_time. Never read: `value`, `is_new_measurement`, `is_failure_ceiling` (value-derived), environment columns.
+  - Backends: ibm_fez, ibm_kingston, ibm_marrakesh (ibm_torino excluded: not in the registered panel).
+  - Families by explicit (property_family, property) map: cz_error/cz_gate_error, rzz_error/rzz_gate_error, readout_error/readout_error, T1/T1, T2/T2. Unmapped pairs are counted by name and reported, never guessed; if a family has no events the run warns and the map must be corrected in a new DEV entry before results are used.
+  - F3-HF estimand (per DEV-013): one row per calibration event keyed by (backend, family, undirected component, calibrated_time), earliest observation kept; u = snapshot_update_time - calibrated_time. Excluded and counted: missing snapshot_update_time; observed_time < calibrated_time. Same summary statistics as registered F3 (median; shares > 24/72/168 h). Uncertainty: circular block bootstrap over ISO weeks of first observation, block 4, 2000 replicates, seed 20261130.
+  - F4-HF: exact component age at each published selection time = selection time - latest calibrated_time not after it, using only rows with calibrated_time <= the latest selection time (row filter applied at read). Components with no event, or a backend whose HF coverage starts after the selection time, are "unidentified_hf".
+- **Timing:** F3-HF uses the dataset's full date range, which overlaps the forward window; the code refuses to run it until `data/summaries/f3_tables_forward_blind.json` exists. F4-HF reads only rows up to the 2026-07/08 selection times, inside development, and may run now.
+- **Labeling:** every HF output carries the DEV-013 label "event-weighted external sensitivity analysis ... not a replication".
+- **Hashes:** hf_sensitivity.py `90d6cd1de2ee6ab94b8012e37ca059e4f62be692211b740655fb7490209b313c`; run_hf_sensitivity.py `03478ec2cf9170f35c31f1556d246f8de59228bf1dafb450c984846a07fbaa03`; fetch_hf_dataset.py `026dbcf8cdbfe6c1460421c247a867c019333e35777c2b5e2e3152a45e111824`.
+- **Impact:** none on frozen files or definitions.
