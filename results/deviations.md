@@ -162,3 +162,12 @@ DEV-001..DEV-005 were published unchanged in commit `959c24c` (`results/deviatio
 - **Labeling:** every HF output carries the DEV-013 label "event-weighted external sensitivity analysis ... not a replication".
 - **Hashes:** hf_sensitivity.py `90d6cd1de2ee6ab94b8012e37ca059e4f62be692211b740655fb7490209b313c`; run_hf_sensitivity.py `03478ec2cf9170f35c31f1556d246f8de59228bf1dafb450c984846a07fbaa03`; fetch_hf_dataset.py `026dbcf8cdbfe6c1460421c247a867c019333e35777c2b5e2e3152a45e111824`.
 - **Impact:** none on frozen files or definitions.
+
+## DEV-015 (2026-12-02T05:18:46Z) - HF tooling and kill-gate table pushed before forward acquisition
+
+- **Recorded by:** Claude (delegated by Raina-ya). **Pushed by:** owner (Raina-ya), reported in chat 2026-12-02 13:18 +08:00.
+- **Push time:** `origin/blind-tooling@{2026-12-02T13:13:50+08:00}: update by push` (reflog).
+- **Result:** `git ls-remote origin` returned `b01d57f09e4e63d66f59a81156ec65484222b83b refs/heads/blind-tooling` and `c5e9c7d79bd9b2cdbdea004084e6f9771bc2ee54 refs/heads/main`. Fast-forward from `70fc934`.
+- **What is now externally timestamped:** DEV-014 and the HF sensitivity tooling (`results/hf_sensitivity/`), `results/kill_gate_decision_table.md`, `results/paper_draft/revision_plan_main_tex.md`, and the literature supplement as of `b01d57f`.
+- **State at push:** no file matching `forward_blind` under `data/`; `main` unchanged at the frozen commit. The later local commit `0205bb5` (literature round 3, merge script) was not part of this push.
+- **Impact:** none on frozen files; the forward-outcome decision table predates all forward data.
